@@ -2,7 +2,7 @@
 
 <!-- 👇 Click the preview image to open Google Sri Lanka. Put your image path in src. -->
 <a href="https://www.google.lk" target="_blank" rel="noopener noreferrer">
-  <img src="assets/preview.png" alt="LEADER TOOLS preview" width="100%" />
+  <img src="Media source/file_0000000020608208808ffa15b716ecf7.png" alt="LEADER TOOLS preview" width="100%" />
 </a>
 
 <br />
@@ -139,8 +139,10 @@ leader-tools/
 ├── index.html         # Main platform (UI, language list, logic)
 ├── HtmlTool.html      # HTML live-preview tool
 ├── PythonTool.html    # Python (Pyodide) tool
-├── assets/
+├── Media Source/
 │   └── preview.png    # README preview image
+    └── Screen shots.jpg
+    └── Screen shots.jpg
 └── README.md
 ```
 
@@ -193,6 +195,6 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 <div align="center">
 
-**Built with ❤️ by [Vithukshan](https://github.com/YOUR-USERNAME)**
+**OFFICIAL LEADER DEVS SITE [Vithukshan](https://github.com/YOUR-USERNAME)**
 
 </div>

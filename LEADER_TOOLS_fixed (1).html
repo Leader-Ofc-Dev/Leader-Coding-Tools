@@ -1,0 +1,3585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="yellow" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>LEADER TOOLS — Neo-Brutalist Developer Platform</title>
+  <meta name="description" content="Neo-Brutalist coding platform. Write, run and export code in 40 languages directly from your browser. No installation, no sign-up." />
+  <meta name="author" content="Vithukshan" />
+  <meta name="theme-color" content="#FFE600" />
+
+  <!-- Link preview (WhatsApp, Facebook, Telegram, Discord, LinkedIn, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LEADER TOOLS" />
+  <meta property="og:title" content="LEADER TOOLS — Neo-Brutalist Coding Platform" />
+  <meta property="og:description" content="Neo-Brutalist coding platform. Write, run and export code in 40 languages directly from your browser. No installation, no sign-up." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Leader-Ofc-Dev/Leader-Coding-Tools/main/Media%20source/file_0000000020608208808ffa15b716ecf7.png" />
+  <meta property="og:image:alt" content="LEADER TOOLS preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LEADER TOOLS — Neo-Brutalist Coding Platform" />
+  <meta name="twitter:description" content="Neo-Brutalist coding platform. Write, run and export code in 40 languages directly from your browser. No installation, no sign-up." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Leader-Ofc-Dev/Leader-Coding-Tools/main/Media%20source/file_0000000020608208808ffa15b716ecf7.png" />
+
+  <!-- Google Fonts: Space Grotesk (Bold Headings) & JetBrains Mono (Code & UI Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap" /></noscript>
+
+  <!-- Devicon & Font Awesome for crisp programming language & UI icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" /></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /></noscript>
+
+  <!-- Prism.js Core + Language Grammars for lightweight, non-blocking syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" /></noscript>
+
+  <style>
+    /* ==========================================================================
+       1. NEO-BRUTALISM DESIGN TOKENS & THEME SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-page: #F4F4F0;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #EAEAE4;
+      --bg-editor: #121316;
+      --text-primary: #0A0A0A;
+      --text-secondary: #3A3A3A;
+      --text-inverse: #FFFFFF;
+      --border-color: #000000;
+      --shadow-color: #000000;
+
+      /* Accent Palettes */
+      --accent-primary: #FFE600;
+      --accent-secondary: #00F0FF;
+      --accent-tertiary: #FF2E93;
+      --accent-success: #A3FF00;
+      --accent-danger: #FF4D4D;
+
+      /* Geometry & Borders */
+      --border-thick: 3px solid var(--border-color);
+      --border-thin: 2px solid var(--border-color);
+      --shadow-sm: 3px 3px 0px var(--shadow-color);
+      --shadow-md: 6px 6px 0px var(--shadow-color);
+      --shadow-lg: 9px 9px 0px var(--shadow-color);
+      --radius-sharp: 2px;
+
+      /* Typography */
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --editor-font-size: 14px;
+    }
+
+    /* Dark Mode Preserving High-Contrast Neo-Brutalism */
+    html[data-theme="dark"] {
+      --bg-page: #111215;
+      --bg-surface: #1B1D22;
+      --bg-surface-alt: #252830;
+      --bg-editor: #0D0E11;
+      --text-primary: #F7F7F2;
+      --text-secondary: #B8B9C0;
+      --text-inverse: #0A0A0A;
+      --border-color: #F7F7F2;
+      --shadow-color: #000000;
+    }
+
+    html[data-theme="dark"] .brutal-card,
+    html[data-theme="dark"] .brutal-btn,
+    html[data-theme="dark"] .brutal-modal {
+      box-shadow: 6px 6px 0px #000000, 6px 6px 0px 1px rgba(247, 247, 242, 0.35);
+    }
+
+    /* Accent Variations */
+    html[data-accent="yellow"] { --accent-primary: #FFE600; }
+    html[data-accent="cyan"]   { --accent-primary: #00F0FF; }
+    html[data-accent="green"]  { --accent-primary: #A3FF00; }
+    html[data-accent="coral"]  { --accent-primary: #FF6B4A; }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(128, 128, 128, 0.18) 1px, transparent 1px);
+      background-image: radial-gradient(color-mix(in srgb, var(--border-color) 9%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       3. LOADING SCREEN
+       ========================================================================== */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--accent-primary);
+      color: #0A0A0A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      border: 6px solid #000000;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #loading-screen.fade-out {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+    }
+
+    .loader-chase {
+      --box: 30px;
+      --gap: 46px;
+      position: relative;
+      width: calc(var(--box) + var(--gap));
+      height: calc(var(--box) + var(--gap));
+    }
+
+    .loader-chase span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--box);
+      height: var(--box);
+      border: 4px solid #000000;
+      box-shadow: 3px 3px 0px #000000;
+      animation: boxChase 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      will-change: transform;
+    }
+
+    .loader-chase span:nth-child(1) { background: #000000; animation-delay: 0s; }
+    .loader-chase span:nth-child(2) { background: #FF2E93; animation-delay: -0.4s; }
+    .loader-chase span:nth-child(3) { background: #00F0FF; animation-delay: -0.8s; }
+    .loader-chase span:nth-child(4) { background: #FFFFFF; animation-delay: -1.2s; }
+
+    @keyframes boxChase {
+      0%   { transform: translate(0, 0); }
+      25%  { transform: translate(var(--gap), 0); }
+      50%  { transform: translate(var(--gap), var(--gap)); }
+      75%  { transform: translate(0, var(--gap)); }
+      100% { transform: translate(0, 0); }
+    }
+
+    html.is-loading, html.is-loading body, html.modal-open, html.modal-open body { overflow: hidden; }
+
+    /* ==========================================================================
+       4. NAVIGATION BAR
+       ========================================================================== */
+    .brutal-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-surface);
+      border-bottom: var(--border-thick);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .settings-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--accent-primary);
+      color: #000000;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-sm);
+      padding: 0.55rem 0.85rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: var(--radius-sharp);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .settings-trigger:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--shadow-color);
+    }
+
+    .settings-trigger:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--shadow-color);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      background-color: #000000;
+      color: var(--accent-primary);
+      border: 2px solid var(--border-color);
+      padding: 0.25rem 0.5rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      box-shadow: 3px 3px 0px var(--accent-primary);
+    }
+
+    html[data-theme="dark"] .brand-badge {
+      background-color: var(--accent-primary);
+      color: #000000;
+      box-shadow: 3px 3px 0px #FFFFFF;
+    }
+
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 3.5vw, 1.55rem);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       5. REUSABLE BRUTALIST BUTTONS & CONTROLS
+       ========================================================================== */
+    .brutal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border: var(--border-thick);
+      border-radius: var(--radius-sharp);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .brutal-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--shadow-color);
+    }
+
+    .brutal-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--shadow-color);
+    }
+
+    .brutal-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background-color: var(--accent-primary);
+      color: #000000;
+    }
+
+    .btn-success {
+      background-color: var(--accent-success);
+      color: #000000;
+    }
+
+    .btn-cyan {
+      background-color: var(--accent-secondary);
+      color: #000000;
+    }
+
+    .btn-danger {
+      background-color: var(--accent-danger);
+      color: #000000;
+    }
+
+    /* ==========================================================================
+       6. HOMEPAGE — HERO STRIP & VERTICAL TOOLS LIST
+       ========================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .tools-header-block {
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tools-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: var(--border-thick);
+      padding-bottom: 1rem;
+    }
+
+    .tools-heading {
+      font-size: clamp(2.5rem, 7vw, 4.25rem);
+      font-weight: 700;
+      line-height: 0.95;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tools-count-pill {
+      background-color: var(--accent-primary);
+      color: #000000;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-sm);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tools-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem 0.65rem 2.45rem;
+      border: var(--border-thick);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+    }
+
+    .search-input { text-overflow: ellipsis; }
+
+    .search-input:focus {
+      background-color: var(--accent-primary);
+      color: #000000;
+    }
+
+    .search-input:focus::placeholder {
+      color: #333333;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-pill {
+      padding: 0.5rem 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: var(--border-thin);
+      background-color: var(--bg-surface);
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--shadow-color);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background-color: var(--accent-primary);
+      color: #000000;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--shadow-color);
+    }
+
+    /* Vertical Language Cards Stack (Inspired by Clean Brutalist Directory Layout) */
+    .tools-vertical-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .tool-card {
+      background-color: var(--bg-surface);
+      border: var(--border-thick);
+      border-radius: var(--radius-sharp);
+      box-shadow: var(--shadow-md);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease;
+      position: relative;
+    }
+
+    .tool-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: var(--shadow-lg);
+      background-color: var(--bg-surface-alt);
+    }
+
+    .tool-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--shadow-color);
+    }
+
+    .tool-card-left {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tool-icon-box {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border-thick);
+      box-shadow: 3px 3px 0px var(--shadow-color);
+      font-size: 1.95rem;
+      background-color: var(--card-accent, #FFE600);
+      color: #000000;
+    }
+
+    .tool-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tool-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .tool-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .tool-ext-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-page);
+    }
+
+    .runtime-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border: 2px solid #000000;
+      color: #000000;
+    }
+
+    .runtime-live {
+      background-color: #A3FF00;
+    }
+
+    .runtime-editor {
+      background-color: #E2E2DC;
+    }
+
+    .tool-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .tool-card-action {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      padding: 0.55rem 0.85rem;
+      border: var(--border-thick);
+      background-color: var(--accent-primary);
+      color: #000000;
+      box-shadow: 3px 3px 0px var(--shadow-color);
+    }
+
+    .tool-card:hover .tool-card-action i {
+      transform: translateX(3px);
+    }
+
+    .tool-card-action i {
+      transition: transform 0.15s ease;
+    }
+
+    /* ==========================================================================
+       7. DEDICATED CODE EDITOR WORKSPACE VIEW
+       ========================================================================== */
+    #editor-view {
+      display: none;
+      flex-direction: column;
+      gap: 1.1rem;
+      animation: viewSlideIn 0.2s ease;
+    }
+
+    #editor-view.active {
+      display: flex;
+    }
+
+    @keyframes viewSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .editor-topbar {
+      background-color: var(--bg-surface);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .editor-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .editor-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      border: var(--border-thick);
+      background-color: var(--accent-primary);
+      color: #000000;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 3px 3px 0px var(--shadow-color);
+    }
+
+    .filename-box {
+      display: inline-flex;
+      align-items: center;
+      border: var(--border-thick);
+      background-color: var(--bg-page);
+      padding: 0.35rem 0.65rem;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .filename-input {
+      border: none;
+      background: transparent;
+      font-weight: 800;
+      width: 115px;
+      outline: none;
+      color: var(--text-primary);
+    }
+
+    .filename-ext {
+      background-color: #000000;
+      color: #FFFFFF;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* Split Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        align-items: stretch;
+      }
+    }
+
+    .panel-box {
+      background-color: var(--bg-surface);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background-color: var(--bg-surface-alt);
+      border-bottom: var(--border-thick);
+      padding: 0.6rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .panel-dots {
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .panel-dot {
+      width: 11px;
+      height: 11px;
+      border: 2px solid #000000;
+      display: inline-block;
+    }
+
+    /* Syntax-Highlighted Synchronized Code Editor */
+    .code-editor-container {
+      position: relative;
+      flex: 1;
+      display: flex;
+      background-color: #16181D;
+      color: #F8F8F2;
+      min-height: 390px;
+      overflow: hidden;
+    }
+
+    .line-numbers {
+      width: 48px;
+      flex-shrink: 0;
+      background-color: #101115;
+      color: #6C7280;
+      border-right: 2px solid #2A2D37;
+      padding: 1rem 0.45rem;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: var(--editor-font-size);
+      line-height: 1.6;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .editor-scroll-area {
+      position: relative;
+      flex: 1;
+      overflow: auto;
+    }
+
+    .code-highlight-layer,
+    .code-textarea {
+      margin: 0 !important;
+      padding: 1rem !important;
+      border: 0 !important;
+      font-family: var(--font-mono) !important;
+      font-size: var(--editor-font-size) !important;
+      line-height: 1.6 !important;
+      tab-size: 2;
+      white-space: pre;
+      word-wrap: normal;
+      overflow-wrap: normal;
+      min-width: 100%;
+      min-height: 100%;
+    }
+
+    .code-highlight-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background: transparent !important;
+      z-index: 1;
+    }
+
+    .code-highlight-layer code {
+      font-family: var(--font-mono) !important;
+      font-size: var(--editor-font-size) !important;
+      line-height: 1.6 !important;
+      background: transparent !important;
+      text-shadow: none !important;
+    }
+
+    .code-textarea {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      background: transparent;
+      color: transparent;
+      caret-color: #FFE600;
+      resize: none;
+      outline: none;
+      overflow: auto;
+    }
+
+    .code-textarea::selection {
+      background: rgba(255, 230, 0, 0.3);
+    }
+
+    /* Output / Preview Panel */
+    .output-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      position: relative;
+      min-height: 390px;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 340px;
+      border: none;
+      background-color: #FFFFFF;
+    }
+
+    .console-output {
+      flex: 1;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background-color: #121316;
+      color: #E8E8E3;
+    }
+
+    .log-line {
+      padding: 0.25rem 0;
+      border-bottom: 1px dashed #2B2E38;
+    }
+
+    .log-error { color: #FF6B6B; font-weight: 700; }
+    .log-warn  { color: #FFE600; }
+    .log-info  { color: #00F0FF; }
+    .log-ok    { color: #A3FF00; }
+
+    /* SQL Result Table */
+    .sql-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1rem;
+      border: 2px solid #000000;
+      background: #FFFFFF;
+      color: #000000;
+    }
+
+    .sql-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .sql-table th {
+      background-color: var(--accent-primary);
+      color: #000000;
+      font-weight: 800;
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      border-bottom: 2px solid #000000;
+      border-right: 2px solid #000000;
+    }
+
+    .sql-table td {
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid #000000;
+      border-right: 1px solid #000000;
+    }
+
+    /* Non-Runtime Honest Notice Box */
+    .notice-card {
+      margin: 1rem;
+      padding: 1.15rem;
+      border: var(--border-thick);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    .stat-tile {
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 0.55rem;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       8. FOOTER SECTION
+       ========================================================================== */
+    .brutal-footer {
+      background-color: var(--bg-surface);
+      border-top: var(--border-thick);
+      padding: 2rem 1.25rem;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .footer-link-btn {
+      background: var(--bg-page);
+      border: 2px solid var(--border-color);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--shadow-color);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .footer-link-btn:hover {
+      background-color: var(--accent-primary);
+      color: #000000;
+      transform: translate(-2px, -2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       9. NEO-BRUTALIST MODALS (SETTINGS + INFO PAGES)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background-color: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+
+    .brutal-modal {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.95) translateY(14px);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open .brutal-modal { opacity: 1; transform: scale(1) translateY(0); }
+
+    .modal-header {
+      background-color: var(--accent-primary);
+      color: #000000;
+      border-bottom: var(--border-thick);
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .modal-close-btn {
+      background: #FFFFFF;
+      color: #000000;
+      border: 2px solid #000000;
+      width: 34px;
+      height: 34px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0px #000000;
+    }
+
+    .modal-close-btn:hover {
+      background: #FF4D4D;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .setting-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed var(--border-color);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-label {
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .choice-btn {
+      padding: 0.45rem 0.8rem;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-page);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--shadow-color);
+    }
+
+    .choice-btn.active {
+      background-color: var(--accent-primary);
+      color: #000000;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--shadow-color);
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #000000;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 800;
+      background-color: var(--accent-success);
+      color: #000000;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-md);
+      padding: 0.7rem 1rem;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      transform: translateY(140%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0s linear 0.22s;
+    }
+
+    #toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    /* Mobile Tweaks */
+    @media (max-width: 600px) {
+      .tool-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tool-card-action {
+        justify-content: center;
+      }
+      .editor-actions .brutal-btn {
+        flex: 1;
+      }
+    }
+
+    /* ==========================================================================
+       10. DESKTOP OPTIMIZATION & SMOOTHNESS
+       ========================================================================== */
+    html[data-theme="dark"] .brutal-navbar { box-shadow: none; }
+    :focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 3px; }
+    .tool-card { animation: cardIn 0.3s ease backwards; animation-delay: calc(min(var(--i, 0), 10) * 25ms); }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } }
+    .tools-header-block { animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    html.is-loading .tool-card, html.is-loading .tools-header-block { animation-play-state: paused; }
+    .tool-card.no-anim { animation: none; }
+    .modal-body { overscroll-behavior: contain; }
+
+    @media (min-width: 1100px) {
+      main { max-width: 1280px; padding: 2rem 2rem 4rem; }
+      .tools-vertical-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+      .tools-vertical-list > .notice-card { grid-column: 1 / -1; }
+      .brutal-navbar { padding: 0.85rem 2rem; }
+    }
+    @media (min-width: 1600px) {
+      main { max-width: 1440px; }
+    }
+
+    /* No sticky hover effects on touch screens */
+    @media (hover: none) {
+      .tool-card:hover { transform: none; box-shadow: var(--shadow-md); background-color: var(--bg-surface); }
+      .tool-card:hover .tool-card-action i { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .tool-card, .tools-header-block { animation: none; }
+      .modal-backdrop, .brutal-modal { transition: none; }
+    }
+
+    /* Greeting / live clock pill */
+    .info-pill { overflow: hidden; min-height: 2.35rem; display: inline-flex; align-items: center; transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .info-pill-inner { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; will-change: transform, opacity; }
+    .pill-time { font-variant-numeric: tabular-nums; }
+    .pill-sep { opacity: 0.55; }
+    @media (prefers-reduced-motion: reduce) { .info-pill { transition: none; } }
+    @media (max-width: 600px) { .info-pill-inner { font-size: 0.78rem; gap: 0.4rem; } }
+
+    /* Developer info modal */
+    .dev-card { border: 3px solid var(--border-color); box-shadow: var(--shadow-sm); background: var(--bg-surface); padding: 0.2rem 1rem; margin-bottom: 1.1rem; }
+    .dev-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-bottom: 2px dashed color-mix(in srgb, var(--border-color) 35%, transparent); }
+    .dev-row:last-child { border-bottom: none; }
+    .dev-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+    .dev-name-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-display), system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em;
+      color: #000000; background: var(--accent-primary);
+      padding: 0.2rem 0.6rem; border: 3px solid var(--border-color); box-shadow: 3px 3px 0px var(--border-color);
+      text-decoration: none; cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dev-name-link i { font-size: 0.8rem; transition: transform 0.2s ease; }
+    .dev-name-link:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--border-color); }
+    .dev-name-link:hover i { transform: translate(2px, -2px); }
+    .dev-name-link:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--border-color); }
+    .dev-badge { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: #000000; background: #A3FF00; border: 2px solid var(--border-color); padding: 0.2rem 0.55rem; }
+    .dev-src-link { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    .dev-src-link:hover { background: var(--accent-primary); color: #000000; }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. INITIAL LOADING SCREEN
+       ======================================================================== -->
+  <div id="loading-screen" role="status" aria-label="Loading">
+    <div class="loader-chase" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. TOP STICKY NAVIGATION BAR (LEADER TOOLS LEFT, SETTINGS RIGHT)
+       ======================================================================== -->
+  <header class="brutal-navbar">
+    <a id="nav-brand-home" class="brand-logo" href="#tools" aria-label="LEADER TOOLS Home">
+      <span class="brand-badge">&lt;/&gt;</span>
+      <span class="brand-text">LEADER TOOLS</span>
+    </a>
+
+    <div class="nav-right" style="display:flex; align-items:center; gap:0.65rem;">
+      <span id="nav-page-indicator" class="tool-ext-tag" style="display:none; font-weight:800;"></span>
+      <button id="open-settings-btn" class="settings-trigger" type="button" aria-label="Open Settings">
+        <i class="fa-solid fa-gear"></i>
+        <span>SETTINGS</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. MAIN APPLICATION CONTAINER (HOMEPAGE + INDIVIDUAL EDITORS)
+       ======================================================================== -->
+  <main>
+    <!-- HOMEPAGE: TOOLS DIRECTORY -->
+    <section id="homepage-view" aria-labelledby="tools-main-heading">
+      <div class="tools-header-block">
+        <div class="tools-title-row">
+          <h1 id="tools-main-heading" class="tools-heading">
+            <span>TOOLS</span>
+          </h1>
+          <div id="info-pill" class="tools-count-pill info-pill" aria-live="off"><div id="info-pill-inner" class="info-pill-inner"></div></div>
+        </div>
+
+        <div class="tools-filter-bar">
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              id="tool-search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search Python, Rust, .html ..."
+              aria-label="Filter programming languages"
+            />
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter by development category">
+            <button class="filter-pill active" data-filter="all" type="button">All</button>
+            <button class="filter-pill" data-filter="website" type="button">Website</button>
+            <button class="filter-pill" data-filter="games" type="button">Games</button>
+            <button class="filter-pill" data-filter="mobile" type="button">Mobile Apps</button>
+            <button class="filter-pill" data-filter="ai-data" type="button">AI &amp; Data</button>
+            <button class="filter-pill" data-filter="system-backend" type="button">System &amp; Backend</button>
+            <button class="filter-pill" data-filter="web3" type="button">Web3 &amp; Blockchain</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Language Cards List -->
+      <div id="tools-list" class="tools-vertical-list"></div>
+
+      <!-- See More / Show Less Toggle Below Bash -->
+      <div id="see-more-wrapper" style="margin-top: 1.35rem; display: flex; justify-content: center;">
+        <button id="see-more-tools-btn" class="brutal-btn btn-accent" type="button" style="width: 100%; max-width: 440px; padding: 0.9rem 1.25rem; font-size: 0.95rem;">
+          <i id="see-more-icon" class="fa-solid fa-angles-down"></i>
+          <span id="see-more-label">SEE MORE TOOLS (+24 LANGUAGES)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- EDITOR VIEW (restored: was missing, caused null-reference crash in bindEvents) -->
+    <section id="editor-view" aria-label="Code editor workspace">
+      <div class="editor-topbar">
+        <div class="editor-identity">
+          <button id="back-to-tools-btn" class="brutal-btn" type="button"><i class="fa-solid fa-arrow-left"></i><span>Tools</span></button>
+          <div class="editor-lang-badge"><i id="editor-lang-icon" class="fa-solid fa-code"></i><span id="editor-lang-title">Editor</span></div>
+          <div class="filename-box">
+            <input id="editor-filename-input" class="filename-input" type="text" spellcheck="false" aria-label="File name" />
+            <span id="editor-file-ext" class="filename-ext"></span>
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button id="run-code-btn" class="brutal-btn btn-accent" type="button"><i class="fa-solid fa-play"></i><span id="run-btn-label">Run Code</span></button>
+          <button id="copy-code-btn" class="brutal-btn" type="button"><i class="fa-regular fa-copy"></i><span>Copy</span></button>
+          <button id="download-file-btn" class="brutal-btn btn-cyan" type="button"><i class="fa-solid fa-download"></i><span>Download</span></button>
+          <button id="reset-sample-btn" class="brutal-btn" type="button"><i class="fa-solid fa-rotate-left"></i><span>Reset</span></button>
+          <button id="clear-code-btn" class="brutal-btn btn-danger" type="button"><i class="fa-solid fa-trash"></i><span>Clear</span></button>
+        </div>
+      </div>
+      <div class="workspace-grid">
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-dots"><span class="panel-dot" style="background:#FF6B6B"></span><span class="panel-dot" style="background:#FFE600"></span><span class="panel-dot" style="background:#A3FF00"></span></span>
+            <span>SOURCE CODE</span>
+            <span id="editor-cursor-info">Ln 1, Col 1</span>
+          </div>
+          <div class="code-editor-container">
+            <div id="line-numbers" class="line-numbers"></div>
+            <div class="editor-scroll-area">
+              <pre id="code-highlight-pre" class="code-highlight-layer" aria-hidden="true"><code id="code-highlight-content"></code></pre>
+              <textarea id="code-textarea" class="code-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Code editor"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-header">
+            <span id="output-panel-title">OUTPUT</span>
+            <span id="runtime-status-pill" class="runtime-badge runtime-editor"></span>
+          </div>
+          <div id="output-body" class="output-body"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       4. PROFESSIONAL NEO-BRUTALIST FOOTER
+       ======================================================================== -->
+  <footer class="brutal-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="brand-logo" id="footer-brand-home">
+          <span class="brand-badge">&lt;/&gt;</span>
+          <span class="brand-text">LEADER TOOLS</span>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer Information Links">
+          <button class="footer-link-btn" data-info-modal="about" type="button">About</button>
+          <button class="footer-link-btn" data-info-modal="privacy" type="button">Privacy Policy</button>
+          <button class="footer-link-btn" data-info-modal="faq" type="button">FAQ</button>
+          <button class="footer-link-btn" data-info-modal="developer" type="button">Developer</button>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LEADER TOOLS. All Rights Reserved.</span>
+        <span>ENGINEERED FOR SPEED &amp; PRECISION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       5. SETTINGS MODAL POPUP
+       ======================================================================== -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="brutal-modal">
+      <div class="modal-header">
+        <h2 id="settings-modal-title" class="modal-title"><i class="fa-solid fa-sliders"></i> Platform Settings</h2>
+        <button id="close-settings-btn" class="modal-close-btn" type="button" aria-label="Close Settings">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Dark / Light Mode -->
+        <div class="setting-row">
+          <span class="setting-label">Interface Color Mode</span>
+          <div class="option-group" id="theme-mode-group">
+            <button class="choice-btn active" data-theme-val="light" type="button">
+              <i class="fa-solid fa-sun"></i> Light Mode
+            </button>
+            <button class="choice-btn" data-theme-val="dark" type="button">
+              <i class="fa-solid fa-moon"></i> Dark Mode
+            </button>
+          </div>
+        </div>
+
+        <!-- Editor Font Size -->
+        <div class="setting-row">
+          <span class="setting-label">Editor Font Size</span>
+          <div class="option-group" id="font-size-group">
+            <button class="choice-btn" data-font-size="12px" type="button">12px</button>
+            <button class="choice-btn active" data-font-size="14px" type="button">14px</button>
+            <button class="choice-btn" data-font-size="16px" type="button">16px</button>
+            <button class="choice-btn" data-font-size="18px" type="button">18px</button>
+            <button class="choice-btn" data-font-size="20px" type="button">20px</button>
+          </div>
+        </div>
+
+        <!-- Accent Theme Preferences -->
+        <div class="setting-row">
+          <span class="setting-label">Brutalist Accent Theme</span>
+          <div class="option-group" id="accent-theme-group">
+            <button class="choice-btn active" data-accent-val="yellow" type="button">
+              <span class="swatch-dot" style="background:#FFE600;"></span>Electric Yellow
+            </button>
+            <button class="choice-btn" data-accent-val="cyan" type="button">
+              <span class="swatch-dot" style="background:#00F0FF;"></span>Cyber Cyan
+            </button>
+            <button class="choice-btn" data-accent-val="green" type="button">
+              <span class="swatch-dot" style="background:#A3FF00;"></span>Acid Green
+            </button>
+            <button class="choice-btn" data-accent-val="coral" type="button">
+              <span class="swatch-dot" style="background:#FF6B4A;"></span>Signal Coral
+            </button>
+          </div>
+        </div>
+
+        <!-- About Leader Tools Quick Action -->
+        <div class="setting-row">
+          <span class="setting-label">Platform Information</span>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:space-between; align-items:center;">
+            <button id="settings-about-btn" class="brutal-btn btn-accent" type="button">
+              <i class="fa-solid fa-circle-info"></i> About Leader Tools
+            </button>
+            <button id="settings-done-btn" class="brutal-btn" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. INFORMATIONAL MODAL (ABOUT / PRIVACY / FAQ / DEVELOPER)
+       ======================================================================== -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="brutal-modal">
+      <div class="modal-header">
+        <h2 id="info-modal-title" class="modal-title">LEADER TOOLS</h2>
+        <button id="close-info-btn" class="modal-close-btn" type="button" aria-label="Close Dialog">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="info-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6B. LOCKED TOOL POPUP MODAL (CENTERED NOTIFICATION FOR "#" TOOLS)
+       ======================================================================== -->
+  <div id="locked-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="locked-modal-title">
+    <div class="brutal-modal" style="max-width: 440px;">
+      <div class="modal-header" style="background-color: var(--accent-danger); color: #000000;">
+        <h2 id="locked-modal-title" class="modal-title">
+          <i class="fa-solid fa-lock"></i> LOCKED TOOL
+        </h2>
+        <button id="close-locked-btn" class="modal-close-btn" type="button" aria-label="Close Locked Notice">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="text-align: center; align-items: center; padding: 1.75rem 1.35rem;">
+        <div id="locked-lang-icon-box" class="tool-icon-box" style="--card-accent: #FFE600; width: 68px; height: 68px; font-size: 2.2rem;">
+          <i id="locked-lang-icon" class="fa-solid fa-lock"></i>
+        </div>
+
+        <div style="display: inline-flex; align-items: center; gap: 0.45rem; background-color: #000000; color: #FFE600; border: 2px solid var(--border-color); padding: 0.25rem 0.75rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em;">
+          <i class="fa-solid fa-lock"></i>
+          <span>STATUS: LOCKED</span>
+        </div>
+
+        <h3 id="locked-lang-name" style="font-size: 1.6rem; font-weight: 700; line-height: 1.15;">CSS</h3>
+
+        <p id="locked-lang-message" style="font-size: 0.95rem; font-weight: 700; background-color: var(--bg-page); border: var(--border-thick); box-shadow: var(--shadow-sm); padding: 0.85rem 1rem; width: 100%;">
+          CSS will developing soon release
+        </p>
+
+        <button id="locked-modal-ok-btn" class="brutal-btn btn-accent" type="button" style="width: 100%; margin-top: 0.25rem;">
+          <i class="fa-solid fa-xmark"></i>
+          <span>CLOSE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       7. APPLICATION LOGIC (MODULAR VANILLA JAVASCRIPT)
+       ======================================================================== -->
+  <script>
+    (function () {
+      // Safe storage: private mode / sandboxed iframes can throw on localStorage and would freeze boot
+      const store = {
+        get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+      };
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         A. LANGUAGE REGISTRY & EXTERNAL .HTML TOOL FILE MAPPING
+            - Replace "#" in `toolFile` with your future .html filename
+              (e.g., "Csstool.html", "JsTool.html", "SqlTool.html", etc.)
+         ---------------------------------------------------------------------- */
+      const INITIAL_VISIBLE_COUNT = 16; // First 16 languages end right at Bash
+
+      const LANGUAGES = [
+        {
+          id: "html",
+          name: "HTML",
+          toolFile: "/HtmlTool", // Active external HTML tool file
+          editorTitle: "HTML Editor",
+          ext: ".html",
+          defaultFilename: "index",
+          iconClass: "devicon-html5-plain",
+          accent: "#FF6B4A",
+          prismLang: "markup",
+          hasRuntime: true,
+          runtimeLabel: "LIVE PREVIEW",
+          categories: ["website"],
+          description: "Structure semantic web documents and render instant sandboxed HTML5 previews.",
+          starterCode: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #FFE600;
+      color: #000;
+      padding: 2rem;
+    }
+    .card {
+      background: #FFF;
+      border: 3px solid #000;
+      box-shadow: 6px 6px 0 #000;
+      padding: 1.5rem;
+      max-width: 420px;
+    }
+    button {
+      background: #00F0FF;
+      border: 3px solid #000;
+      padding: 0.6rem 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>LEADER TOOLS HTML</h1>
+    <p>Edit this markup and click <strong>Run Code</strong> for live updates.</p>
+    <button onclick="document.getElementById('msg').textContent = 'Interactive DOM Works!'">
+      Click Me
+    </button>
+    <p id="msg" style="margin-top:1rem;font-weight:bold;"></p>
+  </div>
+</body>
+</html>`
+        },
+        {
+          id: "css",
+          name: "CSS",
+          toolFile: "#", // Replace "#" with "Csstool.html" when ready
+          editorTitle: "CSS Editor",
+          ext: ".css",
+          defaultFilename: "styles",
+          iconClass: "devicon-css3-plain",
+          accent: "#00F0FF",
+          prismLang: "css",
+          hasRuntime: true,
+          runtimeLabel: "LIVE CSS SANDBOX",
+          categories: ["website"],
+          description: "Write modern CSS rules and inspect live styling changes against an interactive UI component.",
+          starterCode: `/* Live CSS Sandbox — styles the preview card on the right */
+body {
+  margin: 0;
+  padding: 2rem;
+  background-color: #F4F4F0;
+  font-family: system-ui, sans-serif;
+}
+
+.preview-card {
+  background: #FFFFFF;
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0px #000000;
+  padding: 1.5rem;
+  max-width: 380px;
+}
+
+.badge {
+  display: inline-block;
+  background: #A3FF00;
+  border: 2px solid #000000;
+  padding: 0.2rem 0.6rem;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.cta-btn {
+  margin-top: 1rem;
+  background: #FFE600;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  padding: 0.65rem 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}`
+        },
+        {
+          id: "javascript",
+          name: "JavaScript",
+          toolFile: "#", // Replace "#" with "JsTool.html" when ready
+          editorTitle: "JavaScript Editor",
+          ext: ".js",
+          defaultFilename: "script",
+          iconClass: "devicon-javascript-plain",
+          accent: "#FFE600",
+          prismLang: "javascript",
+          hasRuntime: true,
+          runtimeLabel: "JS ENGINE + CONSOLE",
+          categories: ["website", "games", "mobile", "web3"],
+          description: "Execute ES2024 JavaScript directly in your browser with full console output capture.",
+          starterCode: `// JavaScript Live Execution
+const tools = ["HTML", "CSS", "JavaScript", "Python", "SQL"];
+
+function summarizePlatform(list) {
+  console.log("Initializing LEADER TOOLS benchmark...");
+  const upper = list.map((item, idx) => \`#\${idx + 1} \${item.toUpperCase()}\`);
+  console.table ? console.log(upper.join(" | ")) : null;
+  return \`Loaded \${list.length} core modules successfully.\`;
+}
+
+const status = summarizePlatform(tools);
+console.log("Status:", status);`
+        },
+        {
+          id: "python",
+          name: "Python",
+          toolFile: "/PythonTool", // Active external Python tool file
+          editorTitle: "Python Editor",
+          ext: ".py",
+          defaultFilename: "main",
+          iconClass: "devicon-python-plain",
+          accent: "#A3FF00",
+          prismLang: "python",
+          hasRuntime: true,
+          runtimeLabel: "PYODIDE WASM",
+          categories: ["games", "ai-data", "system-backend"],
+          description: "Run real Python 3 code in-browser powered by WebAssembly Pyodide runtime on demand.",
+          starterCode: `# Python 3 WebAssembly Runtime (Pyodide)
+import sys
+import math
+
+def fibonacci(n):
+    seq = [0, 1]
+    while len(seq) < n:
+        seq.append(seq[-1] + seq[-2])
+    return seq
+
+print(f"Python Version: {sys.version.split()[0]}")
+print("First 10 Fibonacci numbers:", fibonacci(10))
+print("Circle Area (r=5):", round(math.pi * 5**2, 4))`
+        },
+        {
+          id: "sql",
+          name: "SQL",
+          toolFile: "#", // Replace "#" with "SqlTool.html" when ready
+          editorTitle: "SQL Editor",
+          ext: ".sql",
+          defaultFilename: "query",
+          iconClass: "fa-solid fa-database",
+          accent: "#FF2E93",
+          prismLang: "sql",
+          hasRuntime: true,
+          runtimeLabel: "SQLITE ENGINE",
+          categories: ["ai-data"],
+          description: "Create tables, insert records, and run SQLite queries with formatted result grids.",
+          starterCode: `-- In-Browser SQLite Engine (sql.js)
+CREATE TABLE developers (
+  id INTEGER PRIMARY KEY,
+  handle TEXT NOT NULL,
+  primary_lang TEXT NOT NULL,
+  commits INTEGER DEFAULT 0
+);
+
+INSERT INTO developers (handle, primary_lang, commits) VALUES
+  ('ada_lovelace', 'Python', 412),
+  ('linus_t', 'C', 980),
+  ('grace_hopper', 'SQL', 645),
+  ('brendan_e', 'JavaScript', 530);
+
+SELECT handle, primary_lang, commits
+FROM developers
+WHERE commits > 450
+ORDER BY commits DESC;`
+        },
+        {
+          id: "java",
+          name: "Java",
+          toolFile: "#", // Replace "#" with "JavaTool.html" when ready
+          editorTitle: "Java Editor",
+          ext: ".java",
+          defaultFilename: "Main",
+          iconClass: "devicon-java-plain",
+          accent: "#FF9F1C",
+          prismLang: "java",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games", "mobile", "system-backend"],
+          description: "Write object-oriented Java classes with syntax highlighting and instant .java export.",
+          starterCode: `public class Main {
+    public static void main(String[] args) {
+        String platform = "LEADER TOOLS";
+        int version = 2026;
+        System.out.println("Welcome to " + platform + " (" + version + ")");
+    }
+}`
+        },
+        {
+          id: "c",
+          name: "C",
+          toolFile: "#", // Replace "#" with "CTool.html" when ready
+          editorTitle: "C Editor",
+          ext: ".c",
+          defaultFilename: "main",
+          iconClass: "devicon-c-plain",
+          accent: "#72EFDD",
+          prismLang: "c",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Author low-level C programs with clean formatting and one-click .c source download.",
+          starterCode: `#include <stdio.h>
+
+int main(void) {
+    const char *app = "LEADER TOOLS";
+    printf("Compiled C Source Template — %s\\n", app);
+    return 0;
+}`
+        },
+        {
+          id: "cpp",
+          name: "C++",
+          toolFile: "#", // Replace "#" with "CppTool.html" when ready
+          editorTitle: "C++ Editor",
+          ext: ".cpp",
+          defaultFilename: "main",
+          iconClass: "devicon-cplusplus-plain",
+          accent: "#4EA8DE",
+          prismLang: "cpp",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games", "ai-data", "system-backend", "web3"],
+          description: "Build modern C++20 algorithms and game engine systems ready to export as .cpp files.",
+          starterCode: `#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> values = {10, 20, 30, 40};
+    int total = 0;
+    for (int v : values) total += v;
+    std::cout << "LEADER TOOLS C++ Sum: " << total << std::endl;
+    return 0;
+}`
+        },
+        {
+          id: "php",
+          name: "PHP",
+          toolFile: "#", // Replace "#" with "PhpTool.html" when ready
+          editorTitle: "PHP Editor",
+          ext: ".php",
+          defaultFilename: "index",
+          iconClass: "devicon-php-plain",
+          accent: "#B8B8FF",
+          prismLang: "php",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["website", "system-backend"],
+          description: "Draft server-side PHP scripts and web API handlers with structured .php file downloads.",
+          starterCode: `<?php
+declare(strict_types=1);
+
+$platform = "LEADER TOOLS";
+$languages = ["HTML", "CSS", "JS", "Python", "SQL"];
+
+echo json_encode([
+    "platform" => $platform,
+    "count" => count($languages),
+    "status" => "ready"
+], JSON_PRETTY_PRINT);`
+        },
+        {
+          id: "typescript",
+          name: "TypeScript",
+          toolFile: "#", // Replace "#" with "TypeScriptTool.html" when ready
+          editorTitle: "TypeScript Editor",
+          ext: ".ts",
+          defaultFilename: "app",
+          iconClass: "devicon-typescript-plain",
+          accent: "#38B6FF",
+          prismLang: "typescript",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["website", "mobile", "web3"],
+          description: "Write strongly typed TypeScript interfaces and web modules ready for .ts export.",
+          starterCode: `interface ToolConfig {
+  name: string;
+  extension: string;
+  isLiveRuntime: boolean;
+}
+
+const activeTool: ToolConfig = {
+  name: "TypeScript",
+  extension: ".ts",
+  isLiveRuntime: false
+};
+
+function describeTool(tool: ToolConfig): string {
+  return \`\${tool.name} (\${tool.extension}) — Ready for export\`;
+}
+
+console.log(describeTool(activeTool));`
+        },
+        {
+          id: "json",
+          name: "JSON",
+          toolFile: "#", // Replace "#" with "JsonTool.html" when ready
+          editorTitle: "JSON Editor",
+          ext: ".json",
+          defaultFilename: "config",
+          iconClass: "fa-solid fa-brackets-curly",
+          accent: "#FFE600",
+          prismLang: "json",
+          hasRuntime: true,
+          runtimeLabel: "VALIDATOR + FORMATTER",
+          categories: ["website"],
+          description: "Validate JSON syntax, inspect key metrics, and pretty-print payloads in real time.",
+          starterCode: `{
+  "platform": "LEADER TOOLS",
+  "version": "2.6.0",
+  "designSystem": "Neo-Brutalism",
+  "features": [
+    "Live HTML/CSS Preview",
+    "Browser JS Console",
+    "Pyodide Python Runtime",
+    "SQLite WebAssembly"
+  ],
+  "active": true
+}`
+        },
+        {
+          id: "go",
+          name: "Go",
+          toolFile: "#", // Replace "#" with "GoTool.html" when ready
+          editorTitle: "Go Editor",
+          ext: ".go",
+          defaultFilename: "main",
+          iconClass: "devicon-go-original-wordmark",
+          accent: "#00F0FF",
+          prismLang: "go",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend", "web3"],
+          description: "Write concurrent Go packages, microservices, and CLI utilities with instant .go export.",
+          starterCode: `package main
+
+import "fmt"
+
+func main() {
+	platform := "LEADER TOOLS"
+	fmt.Printf("Go Workspace Ready on %s\\n", platform)
+}`
+        },
+        {
+          id: "rust",
+          name: "Rust",
+          toolFile: "#", // Replace "#" with "RustTool.html" when ready
+          editorTitle: "Rust Editor",
+          ext: ".rs",
+          defaultFilename: "main",
+          iconClass: "devicon-rust-plain",
+          accent: "#FF7B54",
+          prismLang: "rust",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games", "system-backend", "web3"],
+          description: "Author memory-safe Rust crates, WebAssembly modules, and systems code as .rs files.",
+          starterCode: `fn main() {
+    let tools = vec!["HTML", "Rust", "Python", "SQL"];
+    println!("LEADER TOOLS Rust Crate — {} items", tools.len());
+}`
+        },
+        {
+          id: "kotlin",
+          name: "Kotlin",
+          toolFile: "#", // Replace "#" with "KotlinTool.html" when ready
+          editorTitle: "Kotlin Editor",
+          ext: ".kt",
+          defaultFilename: "Main",
+          iconClass: "devicon-kotlin-plain",
+          accent: "#C77DFF",
+          prismLang: "kotlin",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["mobile"],
+          description: "Develop concise Kotlin JVM and native Android source files with instant .kt export.",
+          starterCode: `data class DevTool(val name: String, val ext: String)
+
+fun main() {
+    val tool = DevTool("Kotlin", ".kt")
+    println("Initialized \${tool.name} (\${tool.ext}) on LEADER TOOLS")
+}`
+        },
+        {
+          id: "ruby",
+          name: "Ruby",
+          toolFile: "#", // Replace "#" with "RubyTool.html" when ready
+          editorTitle: "Ruby Editor",
+          ext: ".rb",
+          defaultFilename: "app",
+          iconClass: "devicon-ruby-plain",
+          accent: "#FF4D6D",
+          prismLang: "ruby",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Craft expressive Ruby scripts and backend automation tasks ready for .rb download.",
+          starterCode: `# Ruby Script Template
+languages = %w[Ruby Python Rust Go]
+puts "LEADER TOOLS supports #{languages.join(', ')}"`
+        },
+        {
+          id: "bash",
+          name: "Bash",
+          toolFile: "#", // Replace "#" with "BashTool.html" when ready
+          editorTitle: "Bash Editor",
+          ext: ".sh",
+          defaultFilename: "deploy",
+          iconClass: "devicon-bash-plain",
+          accent: "#A3FF00",
+          prismLang: "bash",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Write POSIX & Bash shell automation scripts with one-click .sh export.",
+          starterCode: `#!/usr/bin/env bash
+set -euo pipefail
+
+PLATFORM="LEADER TOOLS"
+echo "Running deployment checklist for $PLATFORM..."
+date -u +"%Y-%m-%dT%H:%M:%SZ"`
+        },
+
+        /* --------------------------------------------------------------------
+           EXPANDED LANGUAGES CATALOG (REVEALED VIA "SEE MORE TOOLS" BELOW BASH)
+           -------------------------------------------------------------------- */
+        {
+          id: "csharp",
+          name: "C#",
+          toolFile: "#", // Replace "#" with "CSharpTool.html" when ready
+          editorTitle: "C# Editor",
+          ext: ".cs",
+          defaultFilename: "Program",
+          iconClass: "devicon-csharp-plain",
+          accent: "#9B5DE5",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games", "mobile", "system-backend"],
+          description: "Build Unity 3D/2D games, .NET enterprise APIs, and cross-platform apps with C#.",
+          starterCode: `using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("LEADER TOOLS C# Workspace");\n    }\n}`
+        },
+        {
+          id: "swift",
+          name: "Swift",
+          toolFile: "#", // Replace "#" with "SwiftTool.html" when ready
+          editorTitle: "Swift Editor",
+          ext: ".swift",
+          defaultFilename: "main",
+          iconClass: "devicon-swift-plain",
+          accent: "#FF6B4A",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games", "mobile"],
+          description: "Develop high-performance iOS, macOS, and Apple Metal game experiences in Swift.",
+          starterCode: `import Foundation\n\nlet platform = "LEADER TOOLS"\nprint("Swift Workspace Ready on \\(platform)")`
+        },
+        {
+          id: "dart",
+          name: "Dart",
+          toolFile: "#", // Replace "#" with "DartTool.html" when ready
+          editorTitle: "Dart Editor",
+          ext: ".dart",
+          defaultFilename: "main",
+          iconClass: "devicon-dart-plain",
+          accent: "#00B4D8",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games", "mobile"],
+          description: "Create cross-platform Flutter mobile apps and Flame 2D games with Dart.",
+          starterCode: `void main() {\n  const platform = 'LEADER TOOLS';\n  print('Dart & Flutter Workspace on \$platform');\n}`
+        },
+        {
+          id: "r",
+          name: "R",
+          toolFile: "#", // Replace "#" with "RTool.html" when ready
+          editorTitle: "R Editor",
+          ext: ".r",
+          defaultFilename: "analysis",
+          iconClass: "devicon-r-original",
+          accent: "#48CAE4",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["ai-data"],
+          description: "Perform statistical computing, machine learning modeling, and data visualization in R.",
+          starterCode: `values <- c(12, 24, 36, 48, 60)\nprint(paste("Mean:", mean(values)))`
+        },
+        {
+          id: "lua",
+          name: "Lua",
+          toolFile: "#", // Replace "#" with "LuaTool.html" when ready
+          editorTitle: "Lua Editor",
+          ext: ".lua",
+          defaultFilename: "main",
+          iconClass: "devicon-lua-plain",
+          accent: "#4EA8DE",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games"],
+          description: "Script lightweight game logic for Roblox, Love2D, Defold, and embedded engines.",
+          starterCode: `local platform = "LEADER TOOLS"\nprint("Lua Game Scripting Ready on " .. platform)`
+        },
+        {
+          id: "perl",
+          name: "Perl",
+          toolFile: "#", // Replace "#" with "PerlTool.html" when ready
+          editorTitle: "Perl Editor",
+          ext: ".pl",
+          defaultFilename: "script",
+          iconClass: "devicon-perl-plain",
+          accent: "#90E0EF",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Write text-processing pipelines, regex utilities, and system administration scripts.",
+          starterCode: `use strict;\nuse warnings;\nprint "LEADER TOOLS Perl Workspace\\n";`
+        },
+        {
+          id: "scala",
+          name: "Scala",
+          toolFile: "#", // Replace "#" with "ScalaTool.html" when ready
+          editorTitle: "Scala Editor",
+          ext: ".scala",
+          defaultFilename: "Main",
+          iconClass: "devicon-scala-plain",
+          accent: "#FF4D6D",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["ai-data"],
+          description: "Combine functional and object-oriented programming for Apache Spark big-data pipelines.",
+          starterCode: `object Main extends App {\n  println("LEADER TOOLS Scala & Spark Workspace")\n}`
+        },
+        {
+          id: "haskell",
+          name: "Haskell",
+          toolFile: "#", // Replace "#" with "HaskellTool.html" when ready
+          editorTitle: "Haskell Editor",
+          ext: ".hs",
+          defaultFilename: "Main",
+          iconClass: "devicon-haskell-plain",
+          accent: "#B8B8FF",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Build purely functional, mathematically verified compilers and backend systems.",
+          starterCode: `main :: IO ()\nmain = putStrLn "LEADER TOOLS Haskell Workspace"`
+        },
+        {
+          id: "elixir",
+          name: "Elixir",
+          toolFile: "#", // Replace "#" with "ElixirTool.html" when ready
+          editorTitle: "Elixir Editor",
+          ext: ".ex",
+          defaultFilename: "app",
+          iconClass: "devicon-elixir-plain",
+          accent: "#C77DFF",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Build fault-tolerant, real-time distributed backend applications on the Erlang VM.",
+          starterCode: `IO.puts("LEADER TOOLS Elixir Distributed Workspace")`
+        },
+        {
+          id: "julia",
+          name: "Julia",
+          toolFile: "#", // Replace "#" with "JuliaTool.html" when ready
+          editorTitle: "Julia Editor",
+          ext: ".jl",
+          defaultFilename: "compute",
+          iconClass: "devicon-julia-plain",
+          accent: "#A3FF00",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["ai-data"],
+          description: "High-speed numerical computing, scientific simulation, and AI research language.",
+          starterCode: `println("LEADER TOOLS Julia Scientific Computing")`
+        },
+        {
+          id: "matlab",
+          name: "MATLAB / Octave",
+          toolFile: "#", // Replace "#" with "MatlabTool.html" when ready
+          editorTitle: "MATLAB / Octave Editor",
+          ext: ".m",
+          defaultFilename: "matrix_sim",
+          iconClass: "devicon-matlab-plain",
+          accent: "#FF9F1C",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["ai-data"],
+          description: "Perform matrix algebra, signal processing, control systems, and engineering simulations.",
+          starterCode: `A = [1 2; 3 4];\ndisp('LEADER TOOLS Matrix Determinant:');\ndisp(det(A));`
+        },
+        {
+          id: "asm",
+          name: "Assembly",
+          toolFile: "#", // Replace "#" with "AssemblyTool.html" when ready
+          editorTitle: "Assembly Editor",
+          ext: ".asm",
+          defaultFilename: "boot",
+          iconClass: "fa-solid fa-microchip",
+          accent: "#FFE600",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Write low-level x86_64 / ARM instructions, bootloaders, and hardware-level routines.",
+          starterCode: `section .data\n    msg db "LEADER TOOLS ASM", 0xA\nsection .text\n    global _start\n_start:\n    nop`
+        },
+        {
+          id: "objectivec",
+          name: "Objective-C",
+          toolFile: "#", // Replace "#" with "ObjectiveCTool.html" when ready
+          editorTitle: "Objective-C Editor",
+          ext: ".m",
+          defaultFilename: "AppDelegate",
+          iconClass: "devicon-objectivec-plain",
+          accent: "#38B6FF",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["mobile"],
+          description: "Maintain and build Cocoa & UIKit frameworks for native iOS and macOS applications.",
+          starterCode: `#import <Foundation/Foundation.h>\n\nint main(int argc, const char * argv[]) {\n    @autoreleasepool {\n        NSLog(@"LEADER TOOLS Objective-C");\n    }\n    return 0;\n}`
+        },
+        {
+          id: "solidity",
+          name: "Solidity",
+          toolFile: "#", // Replace "#" with "SolidityTool.html" when ready
+          editorTitle: "Solidity Editor",
+          ext: ".sol",
+          defaultFilename: "SmartContract",
+          iconClass: "fa-brands fa-ethereum",
+          accent: "#00F0FF",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["web3"],
+          description: "Develop EVM smart contracts, ERC tokens, and decentralized Web3 protocols.",
+          starterCode: `// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\ncontract LeaderVault {\n    string public platform = "LEADER TOOLS";\n}`
+        },
+        {
+          id: "graphql",
+          name: "GraphQL",
+          toolFile: "#", // Replace "#" with "GraphQLTool.html" when ready
+          editorTitle: "GraphQL Editor",
+          ext: ".graphql",
+          defaultFilename: "schema",
+          iconClass: "devicon-graphql-plain",
+          accent: "#FF2E93",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["website"],
+          description: "Design strongly typed API schemas, queries, and mutations for modern web clients.",
+          starterCode: `type Tool {\n  id: ID!\n  name: String!\n  category: String!\n}\n\ntype Query {\n  tools: [Tool!]!\n}`
+        },
+        {
+          id: "yaml",
+          name: "YAML",
+          toolFile: "#", // Replace "#" with "YamlTool.html" when ready
+          editorTitle: "YAML Editor",
+          ext: ".yaml",
+          defaultFilename: "config",
+          iconClass: "fa-solid fa-file-lines",
+          accent: "#A3FF00",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["website", "system-backend"],
+          description: "Configure Docker Compose, Kubernetes manifests, and CI/CD deployment workflows.",
+          starterCode: `platform: LEADER TOOLS\nversion: 2026\nenvironment:\n  theme: neo-brutalism\n  strict: true`
+        },
+        {
+          id: "xml",
+          name: "XML",
+          toolFile: "#", // Replace "#" with "XmlTool.html" when ready
+          editorTitle: "XML Editor",
+          ext: ".xml",
+          defaultFilename: "layout",
+          iconClass: "fa-solid fa-code",
+          accent: "#FF9F1C",
+          prismLang: "markup",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["website", "mobile"],
+          description: "Structure Android UI layouts, SVG vector documents, and enterprise data feeds.",
+          starterCode: `<?xml version="1.0" encoding="UTF-8"?>\n<platform name="LEADER TOOLS" year="2026">\n  <status>READY</status>\n</platform>`
+        },
+        {
+          id: "markdown",
+          name: "Markdown",
+          toolFile: "#", // Replace "#" with "MarkdownTool.html" when ready
+          editorTitle: "Markdown Editor",
+          ext: ".md",
+          defaultFilename: "README",
+          iconClass: "devicon-markdown-original",
+          accent: "#FFE600",
+          prismLang: "markup",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["website"],
+          description: "Author clean technical documentation, GitHub READMEs, and static web content.",
+          starterCode: `# LEADER TOOLS\n\nNeo-Brutalist Developer Platform supporting **40 languages**.`
+        },
+        {
+          id: "powershell",
+          name: "PowerShell",
+          toolFile: "#", // Replace "#" with "PowerShellTool.html" when ready
+          editorTitle: "PowerShell Editor",
+          ext: ".ps1",
+          defaultFilename: "script",
+          iconClass: "fa-solid fa-terminal",
+          accent: "#00B4D8",
+          prismLang: "bash",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Automate Windows Server administration, Azure cloud tasks, and DevOps pipelines.",
+          starterCode: `$Platform = "LEADER TOOLS"\nWrite-Output "PowerShell Automation Ready on $Platform"`
+        },
+        {
+          id: "groovy",
+          name: "Groovy",
+          toolFile: "#", // Replace "#" with "GroovyTool.html" when ready
+          editorTitle: "Groovy Editor",
+          ext: ".groovy",
+          defaultFilename: "Jenkinsfile",
+          iconClass: "devicon-groovy-plain",
+          accent: "#72EFDD",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Write Gradle build configurations and Jenkins CI/CD automation pipelines.",
+          starterCode: `def platform = "LEADER TOOLS"\nprintln "Groovy Gradle & CI Workspace: \${platform}"`
+        },
+        {
+          id: "fortran",
+          name: "Fortran",
+          toolFile: "#", // Replace "#" with "FortranTool.html" when ready
+          editorTitle: "Fortran Editor",
+          ext: ".f90",
+          defaultFilename: "compute",
+          iconClass: "fa-solid fa-calculator",
+          accent: "#C77DFF",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend", "ai-data"],
+          description: "High-performance supercomputing, weather modeling, and physics simulations.",
+          starterCode: `program leader_tools\n  print *, "LEADER TOOLS Fortran HPC Workspace"\nend program leader_tools`
+        },
+        {
+          id: "cobol",
+          name: "COBOL",
+          toolFile: "#", // Replace "#" with "CobolTool.html" when ready
+          editorTitle: "COBOL Editor",
+          ext: ".cob",
+          defaultFilename: "MAIN",
+          iconClass: "fa-solid fa-server",
+          accent: "#FF7B54",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Maintain mission-critical banking, mainframe, and financial transaction systems.",
+          starterCode: `       IDENTIFICATION DIVISION.\n       PROGRAM-ID. LEADER-TOOLS.\n       PROCEDURE DIVISION.\n           DISPLAY "LEADER TOOLS COBOL WORKSPACE".\n           STOP RUN.`
+        },
+        {
+          id: "zig",
+          name: "Zig",
+          toolFile: "#", // Replace "#" with "ZigTool.html" when ready
+          editorTitle: "Zig Editor",
+          ext: ".zig",
+          defaultFilename: "main",
+          iconClass: "fa-solid fa-bolt",
+          accent: "#FFE600",
+          prismLang: "clike",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["games", "system-backend"],
+          description: "Modern low-level systems and game engine programming with zero hidden control flow.",
+          starterCode: `const std = @import("std");\n\npub fn main() void {\n    std.debug.print("LEADER TOOLS Zig Workspace\\n", .{});\n}`
+        },
+        {
+          id: "nim",
+          name: "Nim",
+          toolFile: "#", // Replace "#" with "NimTool.html" when ready
+          editorTitle: "Nim Editor",
+          ext: ".nim",
+          defaultFilename: "app",
+          iconClass: "fa-solid fa-crown",
+          accent: "#A3FF00",
+          prismLang: "python",
+          hasRuntime: false,
+          runtimeLabel: "EDITOR + EXPORT",
+          categories: ["system-backend"],
+          description: "Expressive Python-like syntax compiled directly to ultra-fast C, C++, and JavaScript.",
+          starterCode: `let platform = "LEADER TOOLS"\necho "Nim Compiled Workspace: ", platform`
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         B. APPLICATION STATE & PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const STORAGE_PREFIX = "leader_tools_v1_";
+      const state = {
+        activeLangId: null,
+        filterType: "all",
+        searchQuery: "",
+        showAllTools: false,
+        settings: {
+          theme: store.get(STORAGE_PREFIX + "theme") || "light",
+          fontSize: store.get(STORAGE_PREFIX + "fontSize") || "14px",
+          accent: store.get(STORAGE_PREFIX + "accent") || "yellow"
+        },
+        codeStore: {},
+        filenameStore: {},
+        pyodideInstance: null,
+        pyodideLoading: false,
+        sqlJsInstance: null,
+        sqlJsLoading: false
+      };
+
+      // Hydrate saved code & filenames per language
+      LANGUAGES.forEach((lang) => {
+        const savedCode = store.get(STORAGE_PREFIX + "code_" + lang.id);
+        const savedName = store.get(STORAGE_PREFIX + "name_" + lang.id);
+        state.codeStore[lang.id] = savedCode !== null ? savedCode : lang.starterCode;
+        state.filenameStore[lang.id] = savedName || lang.defaultFilename;
+      });
+
+      /* ----------------------------------------------------------------------
+         C. DOM REFERENCES
+         ---------------------------------------------------------------------- */
+      const els = {
+        loadingScreen: document.getElementById("loading-screen"),
+        homepageView: document.getElementById("homepage-view"),
+        editorView: document.getElementById("editor-view"),
+        toolsList: document.getElementById("tools-list"),
+        toolsCountPill: document.getElementById("tools-count-pill"),
+        seeMoreWrapper: document.getElementById("see-more-wrapper"),
+        seeMoreToolsBtn: document.getElementById("see-more-tools-btn"),
+        seeMoreIcon: document.getElementById("see-more-icon"),
+        seeMoreLabel: document.getElementById("see-more-label"),
+        searchInput: document.getElementById("tool-search-input"),
+        filterPills: document.querySelectorAll(".filter-pill"),
+        navBrandHome: document.getElementById("nav-brand-home"),
+        navPageIndicator: document.getElementById("nav-page-indicator"),
+        footerBrandHome: document.getElementById("footer-brand-home"),
+        backToToolsBtn: document.getElementById("back-to-tools-btn"),
+        editorLangIcon: document.getElementById("editor-lang-icon"),
+        editorLangTitle: document.getElementById("editor-lang-title"),
+        editorFilenameInput: document.getElementById("editor-filename-input"),
+        editorFileExt: document.getElementById("editor-file-ext"),
+        runCodeBtn: document.getElementById("run-code-btn"),
+        runBtnLabel: document.getElementById("run-btn-label"),
+        copyCodeBtn: document.getElementById("copy-code-btn"),
+        downloadFileBtn: document.getElementById("download-file-btn"),
+        resetSampleBtn: document.getElementById("reset-sample-btn"),
+        clearCodeBtn: document.getElementById("clear-code-btn"),
+        lineNumbers: document.getElementById("line-numbers"),
+        codeTextarea: document.getElementById("code-textarea"),
+        codeHighlightPre: document.getElementById("code-highlight-pre"),
+        codeHighlightContent: document.getElementById("code-highlight-content"),
+        editorCursorInfo: document.getElementById("editor-cursor-info"),
+        outputPanelTitle: document.getElementById("output-panel-title"),
+        runtimeStatusPill: document.getElementById("runtime-status-pill"),
+        outputBody: document.getElementById("output-body"),
+        settingsModal: document.getElementById("settings-modal"),
+        openSettingsBtn: document.getElementById("open-settings-btn"),
+        closeSettingsBtn: document.getElementById("close-settings-btn"),
+        settingsDoneBtn: document.getElementById("settings-done-btn"),
+        settingsAboutBtn: document.getElementById("settings-about-btn"),
+        infoModal: document.getElementById("info-modal"),
+        infoModalTitle: document.getElementById("info-modal-title"),
+        infoModalBody: document.getElementById("info-modal-body"),
+        closeInfoBtn: document.getElementById("close-info-btn"),
+        lockedModal: document.getElementById("locked-modal"),
+        lockedLangIconBox: document.getElementById("locked-lang-icon-box"),
+        lockedLangIcon: document.getElementById("locked-lang-icon"),
+        lockedLangName: document.getElementById("locked-lang-name"),
+        lockedLangMessage: document.getElementById("locked-lang-message"),
+        closeLockedBtn: document.getElementById("close-locked-btn"),
+        lockedModalOkBtn: document.getElementById("locked-modal-ok-btn"),
+        toastBanner: document.getElementById("toast-banner")
+      };
+
+      /* ----------------------------------------------------------------------
+         D. UTILITY HELPERS
+         ---------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message) {
+        els.toastBanner.textContent = message;
+        els.toastBanner.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastBanner.classList.remove("show");
+        }, 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function applySettings() {
+        document.documentElement.setAttribute("data-theme", state.settings.theme);
+        document.documentElement.setAttribute("data-accent", state.settings.accent);
+        document.documentElement.style.setProperty("--editor-font-size", state.settings.fontSize);
+
+        // Sync Settings UI buttons
+        document.querySelectorAll("[data-theme-val]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.themeVal === state.settings.theme);
+        });
+        document.querySelectorAll("[data-font-size]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.fontSize === state.settings.fontSize);
+        });
+        document.querySelectorAll("[data-accent-val]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.accentVal === state.settings.accent);
+        });
+
+        store.set(STORAGE_PREFIX + "theme", state.settings.theme);
+        store.set(STORAGE_PREFIX + "fontSize", state.settings.fontSize);
+        store.set(STORAGE_PREFIX + "accent", state.settings.accent);
+      }
+
+      /* ----------------------------------------------------------------------
+         E. RENDER HOMEPAGE TOOLS LIST
+         ---------------------------------------------------------------------- */
+      function renderToolsList() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const isDefaultUnfiltered = state.filterType === "all" && !query;
+
+        const filtered = LANGUAGES.filter((lang) => {
+          const matchesCategory =
+            state.filterType === "all" ||
+            (Array.isArray(lang.categories) && lang.categories.includes(state.filterType));
+
+          const matchesQuery =
+            !query ||
+            lang.name.toLowerCase().includes(query) ||
+            lang.ext.toLowerCase().includes(query) ||
+            lang.description.toLowerCase().includes(query);
+
+          return matchesCategory && matchesQuery;
+        });
+
+        // Update top badge count dynamically
+        if (els.toolsCountPill) {
+          els.toolsCountPill.textContent = `${filtered.length} LANGUAGE${filtered.length === 1 ? "" : "S"} READY`;
+        }
+
+        // Show first 16 languages (ending at Bash) unless "See More Tools" is toggled or user is searching/filtering
+        const visibleTools =
+          isDefaultUnfiltered && !state.showAllTools
+            ? filtered.slice(0, INITIAL_VISIBLE_COUNT)
+            : filtered;
+
+        // Manage "SEE MORE TOOLS" button visibility & label directly below Bash
+        if (els.seeMoreWrapper && els.seeMoreLabel && els.seeMoreIcon) {
+          const remainingCount = Math.max(0, filtered.length - INITIAL_VISIBLE_COUNT);
+          if (isDefaultUnfiltered && remainingCount > 0) {
+            els.seeMoreWrapper.style.display = "flex";
+            if (state.showAllTools) {
+              els.seeMoreIcon.className = "fa-solid fa-angles-up";
+              els.seeMoreLabel.textContent = "SHOW LESS TOOLS";
+            } else {
+              els.seeMoreIcon.className = "fa-solid fa-angles-down";
+              els.seeMoreLabel.textContent = `SEE MORE TOOLS (+${remainingCount} LANGUAGES)`;
+            }
+          } else {
+            els.seeMoreWrapper.style.display = "none";
+          }
+        }
+
+        if (visibleTools.length === 0) {
+          els.toolsList.innerHTML = `
+            <div class="notice-card" style="margin:0;">
+              <h4>No Matching Tools Found</h4>
+              <p>Try clearing your search filter or switching categories to view all ${LANGUAGES.length} programming languages.</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.toolsList.innerHTML = visibleTools
+          .map((lang, i) => {
+            const badgeClass = lang.hasRuntime ? "runtime-live" : "runtime-editor";
+            const targetUrl = buildToolUrl(lang.id);
+            return `
+              <article data-lang-id="${lang.id}" class="tool-card${state.noAnimIds && state.noAnimIds.has(lang.id) ? " no-anim" : ""}" style="--i:${i}" tabindex="0" role="button" aria-label="Open ${lang.editorTitle}">
+                <div class="tool-card-left">
+                  <div class="tool-icon-box" style="--card-accent: ${lang.accent};">
+                    <i class="${lang.iconClass}"></i>
+                  </div>
+                  <div class="tool-info">
+                    <div class="tool-title-line">
+                      <h2 class="tool-name">${lang.name}</h2>
+                      <span class="tool-ext-tag">${lang.ext}</span>
+                      <span class="runtime-badge ${badgeClass}">${lang.runtimeLabel}</span>
+                    </div>
+                    <p class="tool-desc">${lang.description}</p>
+                  </div>
+                </div>
+                <a href="${targetUrl}" class="tool-card-action" style="text-decoration:none;">
+                  <span>OPEN TOOL</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Attach click & keyboard routing:
+        // - If lang.toolFile is a real .html file path -> navigates directly to that file
+        // - If lang.toolFile is "#" (or empty) -> opens centered LOCKED popup modal
+        els.toolsList.querySelectorAll(".tool-card").forEach((card) => {
+          const langId = card.dataset.langId;
+          card.addEventListener("click", (e) => {
+            const link = e.target.closest("a.tool-card-action");
+            const href = link ? link.getAttribute("href") : "";
+            if (link && href && href !== "#" && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
+            e.preventDefault();
+            launchLanguageTool(langId);
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.target !== card) return;
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              launchLanguageTool(langId);
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         E2. ROUTING & LOCKED TOOL MODAL HELPERS
+         ---------------------------------------------------------------------- */
+      function buildToolUrl(langId) {
+        const lang = LANGUAGES.find((l) => l.id === langId);
+        const fileTarget = lang && typeof lang.toolFile === "string" ? lang.toolFile.trim() : "#";
+        return fileTarget || "#";
+      }
+
+      function showLockedToolModal(lang) {
+        if (!lang || !els.lockedModal) return;
+        els.lockedLangIconBox.style.setProperty("--card-accent", lang.accent || "#FFE600");
+        els.lockedLangIcon.className = lang.iconClass;
+        els.lockedLangName.textContent = lang.name;
+        els.lockedLangMessage.textContent = `${lang.name} is under development and will be released soon`;
+        els.lockedModal.classList.add("open");
+      }
+
+      function closeLockedToolModal() {
+        if (els.lockedModal) {
+          els.lockedModal.classList.remove("open");
+        }
+      }
+
+      function launchLanguageTool(langId) {
+        const lang = LANGUAGES.find((l) => l.id === langId);
+        if (!lang) return;
+
+        const targetFile = typeof lang.toolFile === "string" ? lang.toolFile.trim() : "";
+
+        // If a real .html file path is configured (not empty and not "#"), open it directly
+        if (targetFile && targetFile !== "#") {
+          window.location.href = targetFile;
+          return;
+        }
+
+        // Otherwise show the centered Neo-Brutalist LOCKED notification popup
+        showLockedToolModal(lang);
+      }
+
+      function resolveInitialRoute() {
+        return null;
+      }
+
+      /* ----------------------------------------------------------------------
+         F. EDITOR VIEW & SYNTAX HIGHLIGHTING SYNC
+         ---------------------------------------------------------------------- */
+      const PRISM_BASE = "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/";
+      const PRISM_PARTS = ["markup","css","javascript","typescript","python","sql","java","c","cpp","markup-templating","php","json","go","rust","kotlin","ruby","bash"];
+      let prismPromise = null;
+      function ensurePrism() {
+        if (!prismPromise) {
+          prismPromise = loadExternalScript(PRISM_BASE + "prism.min.js")
+            .then(() => PRISM_PARTS.reduce((p, n) => p.then(() => loadExternalScript(`${PRISM_BASE}components/prism-${n}.min.js`).catch(() => {})), Promise.resolve()))
+            .catch(() => {});
+        }
+        return prismPromise;
+      }
+
+      function syncEditorHighlight() {
+        const lang = LANGUAGES.find((l) => l.id === state.activeLangId);
+        if (!lang) return;
+
+        const code = els.codeTextarea.value;
+        const lines = code.split("\n").length;
+
+        // Render line numbers
+        let lineHtml = "";
+        for (let i = 1; i <= lines; i++) {
+          lineHtml += i + "<br>";
+        }
+        els.lineNumbers.innerHTML = lineHtml;
+
+        // Apply Prism syntax highlighting safely
+        els.codeHighlightContent.className = "language-" + lang.prismLang;
+        els.codeHighlightContent.textContent = code.endsWith("\n") ? code + " " : code;
+        ensurePrism().then(() => {
+          if (window.Prism && window.Prism.highlightElement) {
+            window.Prism.highlightElement(els.codeHighlightContent);
+          }
+        });
+      }
+
+      function updateCursorIndicator() {
+        const pos = els.codeTextarea.selectionStart || 0;
+        const upToCursor = els.codeTextarea.value.substring(0, pos);
+        const lines = upToCursor.split("\n");
+        const ln = lines.length;
+        const col = lines[lines.length - 1].length + 1;
+        els.editorCursorInfo.textContent = `LN ${ln}, COL ${col}`;
+      }
+
+      function openEditor(langId, updateHistory = true) {
+        const lang = LANGUAGES.find((l) => l.id === langId);
+        if (!lang) return;
+
+        state.activeLangId = lang.id;
+        els.homepageView.style.display = "none";
+        els.editorView.classList.add("active");
+
+        const pageLabel = `${lang.name.toUpperCase()} WORKSPACE`;
+        document.title = `${lang.editorTitle} — LEADER TOOLS`;
+
+        if (els.navPageIndicator) {
+          els.navPageIndicator.textContent = pageLabel;
+          els.navPageIndicator.style.display = "inline-block";
+        }
+
+        if (updateHistory) {
+          try {
+            window.history.pushState({ langId: lang.id }, document.title, `#tool=${encodeURIComponent(lang.id)}`);
+          } catch (_) {
+            window.location.hash = "tool=" + encodeURIComponent(lang.id);
+          }
+        }
+
+        // Header details
+        els.editorLangIcon.className = lang.iconClass;
+        els.editorLangTitle.textContent = lang.editorTitle;
+        els.editorFilenameInput.value = state.filenameStore[lang.id] || lang.defaultFilename;
+        els.editorFileExt.textContent = lang.ext;
+
+        // Adjust Run button label depending on capability
+        if (lang.id === "html" || lang.id === "css") {
+          els.runBtnLabel.textContent = "Render Preview";
+          els.outputPanelTitle.textContent = "LIVE BROWSER PREVIEW";
+        } else if (lang.id === "json") {
+          els.runBtnLabel.textContent = "Validate & Format";
+          els.outputPanelTitle.textContent = "JSON VALIDATOR OUTPUT";
+        } else if (lang.hasRuntime) {
+          els.runBtnLabel.textContent = "Run Code";
+          els.outputPanelTitle.textContent = "EXECUTION OUTPUT";
+        } else {
+          els.runBtnLabel.textContent = "Analyze & Run Check";
+          els.outputPanelTitle.textContent = "SOURCE ANALYSIS & OUTPUT";
+        }
+
+        els.runtimeStatusPill.textContent = lang.runtimeLabel;
+        els.runtimeStatusPill.className = "runtime-badge " + (lang.hasRuntime ? "runtime-live" : "runtime-editor");
+
+        // Load code
+        els.codeTextarea.value = state.codeStore[lang.id];
+        syncEditorHighlight();
+        updateCursorIndicator();
+
+        // Automatically initialize appropriate output panel
+        if (lang.hasRuntime) {
+          executeCurrentCode();
+        } else {
+          renderNonRuntimeStatus(lang, els.codeTextarea.value);
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function returnToHomepage(updateHistory = true) {
+        state.activeLangId = null;
+        els.editorView.classList.remove("active");
+        els.homepageView.style.display = "block";
+        document.title = "LEADER TOOLS — Neo-Brutalist Developer Platform";
+
+        if (els.navPageIndicator) {
+          els.navPageIndicator.style.display = "none";
+        }
+
+        if (updateHistory) {
+          try {
+            window.history.pushState({}, document.title, "#tools");
+          } catch (_) {
+            window.location.hash = "tools";
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ----------------------------------------------------------------------
+         G. CODE EXECUTION ENGINES (HTML, CSS, JS, PYTHON, SQL, JSON)
+         ---------------------------------------------------------------------- */
+      async function executeCurrentCode() {
+        const lang = LANGUAGES.find((l) => l.id === state.activeLangId);
+        if (!lang) return;
+
+        const code = els.codeTextarea.value;
+
+        switch (lang.id) {
+          case "html":
+            runHtmlPreview(code);
+            break;
+          case "css":
+            runCssPreview(code);
+            break;
+          case "javascript":
+            runJavaScriptCode(code);
+            break;
+          case "python":
+            await runPythonCode(code);
+            break;
+          case "sql":
+            await runSqlCode(code);
+            break;
+          case "json":
+            runJsonValidator(code);
+            break;
+          default:
+            renderNonRuntimeStatus(lang, code);
+            break;
+        }
+      }
+
+      // 1. HTML Live Preview
+      function runHtmlPreview(htmlCode) {
+        els.runtimeStatusPill.textContent = "PREVIEW ACTIVE";
+        els.outputBody.innerHTML = `<iframe id="html-sandbox-frame" class="preview-iframe" sandbox="allow-scripts allow-modals" title="HTML Live Preview"></iframe>`;
+        const iframe = document.getElementById("html-sandbox-frame");
+        iframe.srcdoc = htmlCode;
+      }
+
+      // 2. CSS Live Preview
+      function runCssPreview(cssCode) {
+        els.runtimeStatusPill.textContent = "CSS APPLIED";
+        const sandboxDoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>${cssCode}</style>
+</head>
+<body>
+  <div class="preview-card">
+    <span class="badge">LIVE CSS SANDBOX</span>
+    <h2>Neo-Brutalist Component</h2>
+    <p>Modify the CSS rules in the editor to style <code>.preview-card</code>, <code>.badge</code>, and <code>.cta-btn</code> in real time.</p>
+    <button class="cta-btn" type="button">Interactive Button</button>
+  </div>
+</body>
+</html>`;
+        els.outputBody.innerHTML = `<iframe id="css-sandbox-frame" class="preview-iframe" sandbox="allow-scripts" title="CSS Live Preview"></iframe>`;
+        const iframe = document.getElementById("css-sandbox-frame");
+        iframe.srcdoc = sandboxDoc;
+      }
+
+      // 3. JavaScript Execution & Console Capture
+      function runJavaScriptCode(jsCode) {
+        els.runtimeStatusPill.textContent = "EXECUTED";
+        const logs = [];
+        const formatArg = (arg) => {
+          if (typeof arg === "object" && arg !== null) {
+            try {
+              return JSON.stringify(arg, null, 2);
+            } catch (_) {
+              return String(arg);
+            }
+          }
+          return String(arg);
+        };
+
+        const customConsole = {
+          log: (...args) => logs.push({ type: "log", text: args.map(formatArg).join(" ") }),
+          info: (...args) => logs.push({ type: "info", text: args.map(formatArg).join(" ") }),
+          warn: (...args) => logs.push({ type: "warn", text: "⚠ " + args.map(formatArg).join(" ") }),
+          error: (...args) => logs.push({ type: "error", text: "✖ " + args.map(formatArg).join(" ") }),
+          table: (data) => logs.push({ type: "log", text: formatArg(data) })
+        };
+
+        try {
+          const fn = new Function("console", jsCode);
+          const returnVal = fn(customConsole);
+          if (returnVal !== undefined) {
+            logs.push({ type: "ok", text: "→ Return: " + formatArg(returnVal) });
+          }
+          if (logs.length === 0) {
+            logs.push({ type: "info", text: "Program completed with no console output." });
+          }
+        } catch (err) {
+          logs.push({ type: "error", text: `${err.name}: ${err.message}` });
+        }
+
+        els.outputBody.innerHTML = `<div class="console-output">${logs
+          .map((item) => `<div class="log-line log-${item.type}">${escapeHtml(item.text)}</div>`)
+          .join("")}</div>`;
+      }
+
+      // 4. Python Execution via Lazy-Loaded Pyodide
+      async function runPythonCode(pyCode) {
+        els.outputBody.innerHTML = `<div class="console-output" id="py-console"><div class="log-line log-info">Preparing Python WebAssembly runtime...</div></div>`;
+        const pyConsole = document.getElementById("py-console");
+
+        try {
+          if (!state.pyodideInstance) {
+            els.runtimeStatusPill.textContent = "LOADING PYODIDE...";
+            els.runCodeBtn.disabled = true;
+
+            if (!window.loadPyodide) {
+              await loadExternalScript("https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js");
+            }
+
+            pyConsole.innerHTML = `<div class="log-line log-info">Downloading Python 3 WASM stdlib (first run only)...</div>`;
+            state.pyodideInstance = await window.loadPyodide({
+              indexURL: "https://cdn.jsdelivr.net/pyodide/v0.25.1/full/"
+            });
+          }
+
+          els.runtimeStatusPill.textContent = "RUNNING PYTHON";
+          const outputLines = [];
+
+          state.pyodideInstance.setStdout({
+            batched: (msg) => outputLines.push({ type: "log", text: msg })
+          });
+          state.pyodideInstance.setStderr({
+            batched: (msg) => outputLines.push({ type: "error", text: msg })
+          });
+
+          const result = await state.pyodideInstance.runPythonAsync(pyCode);
+          if (result !== undefined && result !== null) {
+            outputLines.push({ type: "ok", text: "→ " + String(result) });
+          }
+          if (outputLines.length === 0) {
+            outputLines.push({ type: "info", text: "Python script executed with no stdout output." });
+          }
+
+          els.runtimeStatusPill.textContent = "PYTHON DONE";
+          pyConsole.innerHTML = outputLines
+            .map((l) => `<div class="log-line log-${l.type}">${escapeHtml(l.text)}</div>`)
+            .join("");
+        } catch (err) {
+          els.runtimeStatusPill.textContent = "PYTHON ERROR";
+          pyConsole.innerHTML = `<div class="log-line log-error">${escapeHtml(err.message || String(err))}</div>`;
+        } finally {
+          els.runCodeBtn.disabled = false;
+        }
+      }
+
+      // 5. SQL Execution via Lazy-Loaded sql.js (SQLite WASM)
+      async function runSqlCode(sqlCode) {
+        els.outputBody.innerHTML = `<div class="console-output" id="sql-console"><div class="log-line log-info">Initializing SQLite WebAssembly engine...</div></div>`;
+        const sqlConsole = document.getElementById("sql-console");
+
+        try {
+          if (!state.sqlJsInstance) {
+            els.runtimeStatusPill.textContent = "LOADING SQLITE...";
+            els.runCodeBtn.disabled = true;
+
+            if (!window.initSqlJs) {
+              await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js");
+            }
+
+            state.sqlJsInstance = await window.initSqlJs({
+              locateFile: (file) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${file}`
+            });
+          }
+
+          const db = new state.sqlJsInstance.Database();
+          const results = db.exec(sqlCode);
+          db.close();
+
+          els.runtimeStatusPill.textContent = "SQL EXECUTED";
+
+          if (!results || results.length === 0) {
+            sqlConsole.innerHTML = `<div class="log-line log-ok">✔ SQL statements executed successfully (0 result sets returned).</div>`;
+            return;
+          }
+
+          const tablesHtml = results
+            .map((res, idx) => {
+              const headers = res.columns.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+              const rows = res.values
+                .map(
+                  (row) =>
+                    `<tr>${row.map((cell) => `<td>${cell === null ? "<em>NULL</em>" : escapeHtml(cell)}</td>`).join("")}</tr>`
+                )
+                .join("");
+
+              return `
+                <div style="margin-bottom:0.4rem;font-weight:800;color:#A3FF00;">Result Set #${idx + 1} (${res.values.length} row${res.values.length === 1 ? "" : "s"})</div>
+                <div class="sql-table-wrap">
+                  <table class="sql-table">
+                    <thead><tr>${headers}</tr></thead>
+                    <tbody>${rows}</tbody>
+                  </table>
+                </div>
+              `;
+            })
+            .join("");
+
+          sqlConsole.innerHTML = tablesHtml;
+        } catch (err) {
+          els.runtimeStatusPill.textContent = "SQL ERROR";
+          sqlConsole.innerHTML = `<div class="log-line log-error">SQLite Error: ${escapeHtml(err.message || String(err))}</div>`;
+        } finally {
+          els.runCodeBtn.disabled = false;
+        }
+      }
+
+      // 6. JSON Validator & Pretty Formatter
+      function runJsonValidator(jsonCode) {
+        try {
+          const parsed = JSON.parse(jsonCode);
+          const formatted = JSON.stringify(parsed, null, 2);
+
+          // Update editor with clean formatted JSON
+          els.codeTextarea.value = formatted;
+          state.codeStore["json"] = formatted;
+          store.set(STORAGE_PREFIX + "code_json", formatted);
+          syncEditorHighlight();
+
+          const rootType = Array.isArray(parsed) ? `Array (${parsed.length} items)` : typeof parsed === "object" && parsed !== null ? `Object (${Object.keys(parsed).length} keys)` : typeof parsed;
+
+          els.runtimeStatusPill.textContent = "VALID JSON";
+          els.outputBody.innerHTML = `
+            <div class="console-output">
+              <div class="log-line log-ok">✔ VALID JSON PAYLOAD — Formatted with 2-space indentation.</div>
+              <div class="log-line log-info">Root Structure: ${escapeHtml(rootType)} | Byte Size: ${new Blob([formatted]).size} B</div>
+              <pre style="margin-top:0.75rem;color:#F8F8F2;">${escapeHtml(formatted)}</pre>
+            </div>
+          `;
+        } catch (err) {
+          els.runtimeStatusPill.textContent = "INVALID JSON";
+          els.outputBody.innerHTML = `
+            <div class="console-output">
+              <div class="log-line log-error">✖ JSON SYNTAX ERROR</div>
+              <div class="log-line log-warn">${escapeHtml(err.message)}</div>
+            </div>
+          `;
+        }
+      }
+
+      // 7. Honest Status Panel for Languages Without Integrated Browser Runtime
+      function renderNonRuntimeStatus(lang, code) {
+        const lines = code.split("\n").length;
+        const chars = code.length;
+        const filename = (els.editorFilenameInput.value.trim() || lang.defaultFilename) + lang.ext;
+
+        els.outputBody.innerHTML = `
+          <div class="notice-card">
+            <h4><i class="fa-solid fa-terminal"></i> ${lang.name} Source Workspace</h4>
+            <p style="font-size:0.86rem;line-height:1.5;">
+              <strong>LEADER TOOLS</strong> does not simulate or fake server-side compiler execution for <strong>${lang.name}</strong> in the browser.
+              Your source code is syntax-highlighted, auto-saved locally, and ready to export directly as <strong>${escapeHtml(filename)}</strong>.
+            </p>
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="stat-val">${lines}</div>
+                <div class="stat-lbl">Lines</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-val">${chars}</div>
+                <div class="stat-lbl">Characters</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-val">${lang.ext}</div>
+                <div class="stat-lbl">Extension</div>
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button type="button" class="brutal-btn btn-cyan" onclick="document.getElementById('download-file-btn').click()">
+                <i class="fa-solid fa-download"></i> Export ${escapeHtml(filename)}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Dynamic CDN script loader (lazy loads Pyodide / sql.js only when invoked)
+      function loadExternalScript(src) {
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing) {
+            resolve();
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = src;
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error("Failed to load runtime from CDN: " + src));
+          document.head.appendChild(script);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         H. FILE DOWNLOAD, RESET & CLEAR ACTIONS
+         ---------------------------------------------------------------------- */
+      function downloadCurrentFile() {
+        const lang = LANGUAGES.find((l) => l.id === state.activeLangId);
+        if (!lang) return;
+
+        const baseName = (els.editorFilenameInput.value.trim() || lang.defaultFilename).replace(/[^a-zA-Z0-9_-]/g, "_");
+        const fullFilename = baseName + lang.ext;
+        const content = els.codeTextarea.value;
+
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fullFilename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(`Downloaded ${fullFilename}`);
+      }
+
+      /* ----------------------------------------------------------------------
+         I. INFORMATIONAL CONTENT PAGES (ABOUT, PRIVACY, FAQ, DEVELOPER)
+         ---------------------------------------------------------------------- */
+      const GITHUB_PROFILE_URL = "https://github.com/Leader-Ofc-Dev";
+
+      const INFO_SECTIONS = {
+        about: {
+          title: "About LEADER TOOLS",
+          html: `
+            <p><strong>LEADER TOOLS</strong> is a zero-clutter, Neo-Brutalist developer environment engineered for instant coding, live browser sandboxing, and rapid source file generation across 16 programming languages.</p>
+            <div class="notice-card" style="margin:0;">
+              <h4>Core Architecture</h4>
+              <p style="font-size:0.85rem;">Built on pure HTML5, CSS3, and modular Vanilla JavaScript with zero bloated frameworks. Live execution engines run natively inside your browser via sandboxed iframes, WebAssembly Pyodide (Python), and SQLite WASM (SQL).</p>
+            </div>
+          `
+        },
+        privacy: {
+          title: "Privacy Policy",
+          html: `
+            <p><strong>Your Code Never Leaves Your Device.</strong></p>
+            <p style="font-size:0.88rem;">LEADER TOOLS operates 100% client-side inside your web browser. Every line of code you write, execute, or download is stored locally in your browser's <code>localStorage</code> and is never transmitted to external telemetry or backend storage servers.</p>
+            <p style="font-size:0.88rem;">The live weather chip asks a public weather service (Open-Meteo) for the temperature using your approximate location. No code or personal data is sent.</p>
+            <p style="font-size:0.88rem;">External runtime libraries (Pyodide &amp; sql.js) are fetched directly from public CDNs only when you explicitly execute Python or SQL code.</p>
+          `
+        },
+        faq: {
+          title: "Frequently Asked Questions",
+          html: `
+            <div class="setting-row">
+              <span class="setting-label">1. Which languages execute directly in the browser?</span>
+              <p style="font-size:0.85rem;">HTML, CSS, JavaScript, Python (Pyodide WASM), SQL (SQLite WASM), and JSON (Validator/Formatter) execute directly inside your browser.</p>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">2. Why don't C++, Rust, or Java execute in-browser?</span>
+              <p style="font-size:0.85rem;">Rather than faking outputs, LEADER TOOLS provides honest dedicated workspaces with syntax highlighting, persistent storage, and instant file downloads (.java, .cpp, .rs, .go, etc.) for local compilation.</p>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">3. Is my code saved if I switch languages?</span>
+              <p style="font-size:0.85rem;">Yes. Each of the 16 language editors maintains its own independent buffer and custom filename automatically.</p>
+            </div>
+          `
+        },
+        developer: {
+          title: "Developer Info",
+          html: `
+            <div class="dev-card">
+              <div class="dev-row">
+                <span class="dev-label">Name</span>
+                <a class="dev-name-link" href="${GITHUB_PROFILE_URL}" target="_blank" rel="noopener noreferrer" title="Open Vithukshan's GitHub profile">VITHUKSHAN <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+              <div class="dev-row">
+                <span class="dev-label">Skills</span>
+                <span class="dev-badge">FULLSTACK DEVELOPER</span>
+              </div>
+              <div class="dev-row">
+                <span class="dev-label">Project Source</span>
+                <a class="dev-src-link" href="${GITHUB_PROFILE_URL}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <p style="font-size:0.88rem;">Crafted with a high-contrast Neo-Brutalist interface system prioritizing tactile feedback, sharp typographic hierarchy, and mobile-first responsiveness.</p>
+            <div class="notice-card" style="margin:0;">
+              <h4>Technical Stack</h4>
+              <p style="font-size:0.84rem;">HTML5 • CSS3 Custom Properties • Vanilla ES2024 • Prism.js • Pyodide v0.25 • sql.js v1.10</p>
+            </div>
+          `
+        }
+      };
+
+      function openInfoModal(key) {
+        const entry = INFO_SECTIONS[key];
+        if (!entry) return;
+        els.infoModalTitle.textContent = entry.title;
+        els.infoModalBody.innerHTML = entry.html;
+        els.infoModal.classList.add("open");
+      }
+
+      /* ----------------------------------------------------------------------
+         J. EVENT LISTENERS & INITIALIZATION
+         ---------------------------------------------------------------------- */
+      let searchTimer = null;
+      function bindEvents() {
+        // Brand home navigation
+        [els.navBrandHome, els.footerBrandHome].forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            returnToHomepage();
+          });
+        });
+
+        els.backToToolsBtn.addEventListener("click", returnToHomepage);
+
+        // Search & Filter controls
+        els.searchInput.addEventListener("input", (e) => {
+          state.searchQuery = e.target.value;
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(renderToolsList, 120);
+        });
+
+        els.filterPills.forEach((pill) => {
+          pill.addEventListener("click", () => {
+            els.filterPills.forEach((p) => p.classList.remove("active"));
+            pill.classList.add("active");
+            state.filterType = pill.dataset.filter;
+            renderToolsList();
+          });
+        });
+
+        // See More / Show Less Tools toggle below Bash
+        if (els.seeMoreToolsBtn) {
+          els.seeMoreToolsBtn.addEventListener("click", () => {
+            state.noAnimIds = new Set(Array.from(els.toolsList.querySelectorAll(".tool-card")).map((c) => c.dataset.langId));
+            state.showAllTools = !state.showAllTools;
+            renderToolsList();
+            state.noAnimIds = null;
+          });
+        }
+
+        // Code Editor Typing, Scroll Sync & Tab Support
+        els.codeTextarea.addEventListener("input", () => {
+          const langId = state.activeLangId;
+          if (langId) {
+            state.codeStore[langId] = els.codeTextarea.value;
+            store.set(STORAGE_PREFIX + "code_" + langId, els.codeTextarea.value);
+          }
+          syncEditorHighlight();
+          updateCursorIndicator();
+        });
+
+        els.codeTextarea.addEventListener("scroll", () => {
+          els.codeHighlightPre.scrollTop = els.codeTextarea.scrollTop;
+          els.codeHighlightPre.scrollLeft = els.codeTextarea.scrollLeft;
+          els.lineNumbers.scrollTop = els.codeTextarea.scrollTop;
+        });
+
+        els.codeTextarea.addEventListener("click", updateCursorIndicator);
+        els.codeTextarea.addEventListener("keyup", updateCursorIndicator);
+
+        els.codeTextarea.addEventListener("keydown", (e) => {
+          if (e.key === "Tab") {
+            e.preventDefault();
+            const start = els.codeTextarea.selectionStart;
+            const end = els.codeTextarea.selectionEnd;
+            const val = els.codeTextarea.value;
+            els.codeTextarea.value = val.substring(0, start) + "  " + val.substring(end);
+            els.codeTextarea.selectionStart = els.codeTextarea.selectionEnd = start + 2;
+            els.codeTextarea.dispatchEvent(new Event("input"));
+          }
+        });
+
+        // Filename persistence
+        els.editorFilenameInput.addEventListener("input", () => {
+          const langId = state.activeLangId;
+          if (langId) {
+            state.filenameStore[langId] = els.editorFilenameInput.value;
+            store.set(STORAGE_PREFIX + "name_" + langId, els.editorFilenameInput.value);
+          }
+        });
+
+        // Editor Action Toolbar
+        els.runCodeBtn.addEventListener("click", executeCurrentCode);
+        els.copyCodeBtn.addEventListener("click", () => {
+          const text = els.codeTextarea.value;
+          const tempArea = document.createElement("textarea");
+          tempArea.value = text;
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempArea);
+          showToast("Code copied to clipboard");
+        });
+        els.downloadFileBtn.addEventListener("click", downloadCurrentFile);
+
+        els.resetSampleBtn.addEventListener("click", () => {
+          const lang = LANGUAGES.find((l) => l.id === state.activeLangId);
+          if (!lang) return;
+          els.codeTextarea.value = lang.starterCode;
+          state.codeStore[lang.id] = lang.starterCode;
+          store.set(STORAGE_PREFIX + "code_" + lang.id, lang.starterCode);
+          syncEditorHighlight();
+          executeCurrentCode();
+          showToast("Restored starter template");
+        });
+
+        els.clearCodeBtn.addEventListener("click", () => {
+          const lang = LANGUAGES.find((l) => l.id === state.activeLangId);
+          if (!lang) return;
+          els.codeTextarea.value = "";
+          state.codeStore[lang.id] = "";
+          store.set(STORAGE_PREFIX + "code_" + lang.id, "");
+          syncEditorHighlight();
+          updateCursorIndicator();
+          showToast("Editor cleared");
+        });
+
+        // Settings Modal
+        els.openSettingsBtn.addEventListener("click", () => {
+          els.settingsModal.classList.add("open");
+        });
+
+        [els.closeSettingsBtn, els.settingsDoneBtn].forEach((btn) => {
+          btn.addEventListener("click", () => els.settingsModal.classList.remove("open"));
+        });
+
+        els.settingsModal.addEventListener("click", (e) => {
+          if (e.target === els.settingsModal) els.settingsModal.classList.remove("open");
+        });
+
+        document.querySelectorAll("[data-theme-val]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.settings.theme = btn.dataset.themeVal;
+            applySettings();
+            showToast(`Theme: ${state.settings.theme.toUpperCase()}`);
+          });
+        });
+
+        document.querySelectorAll("[data-font-size]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.settings.fontSize = btn.dataset.fontSize;
+            applySettings();
+            showToast(`Font size: ${state.settings.fontSize}`);
+          });
+        });
+
+        document.querySelectorAll("[data-accent-val]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.settings.accent = btn.dataset.accentVal;
+            applySettings();
+            showToast(`Accent updated`);
+          });
+        });
+
+        els.settingsAboutBtn.addEventListener("click", () => {
+          els.settingsModal.classList.remove("open");
+          openInfoModal("about");
+        });
+
+        // Footer Info Modals
+        document.querySelectorAll("[data-info-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => openInfoModal(btn.dataset.infoModal));
+        });
+
+        els.closeInfoBtn.addEventListener("click", () => els.infoModal.classList.remove("open"));
+        els.infoModal.addEventListener("click", (e) => {
+          if (e.target === els.infoModal) els.infoModal.classList.remove("open");
+        });
+
+        // Locked Tool Modal dismissal
+        els.closeLockedBtn.addEventListener("click", closeLockedToolModal);
+        els.lockedModalOkBtn.addEventListener("click", closeLockedToolModal);
+        els.lockedModal.addEventListener("click", (e) => {
+          if (e.target === els.lockedModal) closeLockedToolModal();
+        });
+
+        // Escape key closes open modals
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            els.settingsModal.classList.remove("open");
+            els.infoModal.classList.remove("open");
+            closeLockedToolModal();
+          }
+        });
+
+        // Browser back/forward button & hash change support
+        window.addEventListener("popstate", () => {
+          const routedLang = resolveInitialRoute();
+          if (routedLang) {
+            openEditor(routedLang, false);
+          } else {
+            returnToHomepage(false);
+          }
+        });
+
+        window.addEventListener("hashchange", () => {
+          const routedLang = resolveInitialRoute();
+          if (routedLang && routedLang !== state.activeLangId) {
+            openEditor(routedLang, false);
+          } else if (!routedLang && state.activeLangId) {
+            returnToHomepage(false);
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         INFO PILL: greeting (5s) -> live time + day + temperature (5s) -> repeat
+         ---------------------------------------------------------------------- */
+      const USER_NAME = "Developer"; // text shown after the greeting
+      const PILL_PHASE_MS = 8000; // greeting <-> live info switch interval
+      const WEATHER_KEY = STORAGE_PREFIX + "weather";
+      const pillEl = document.getElementById("info-pill-inner");
+      const pillState = { clockTimer: null, started: false, weather: null };
+
+      function getGreeting(d = new Date()) {
+        const h = d.getHours();
+        if (h >= 5 && h < 12) return { text: "Good Morning", icon: "fa-sun" };
+        if (h >= 12 && h < 17) return { text: "Good Afternoon", icon: "fa-cloud-sun" };
+        if (h >= 17 && h < 21) return { text: "Good Evening", icon: "fa-cloud-moon" };
+        return { text: "Good Night", icon: "fa-moon" };
+      }
+      function pillTime() {
+        return new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+      function greetingHtml() {
+        const g = getGreeting();
+        return `<i class="fa-solid ${g.icon}"></i><span>${g.text} ${escapeHtml(USER_NAME)}</span>`;
+      }
+      function infoHtml() {
+        const day = new Date().toLocaleDateString(undefined, { weekday: "long" });
+        const temp = pillState.weather
+          ? `<span class="pill-sep">•</span><i class="fa-solid fa-temperature-half"></i><span>${pillState.weather.temp}°C</span>`
+          : "";
+        return `<i class="fa-regular fa-clock"></i><span id="pill-time" class="pill-time">${pillTime()}</span><span class="pill-sep">•</span><span>${day}</span>${temp}`;
+      }
+      function updatePillClock() {
+        const el = document.getElementById("pill-time");
+        if (!el) return;
+        const t = pillTime();
+        if (el.textContent !== t) el.textContent = t;
+      }
+      const pillBox = document.getElementById("info-pill");
+      const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+      const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const withTimeout = (anim, ms) => Promise.race([anim.finished.catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
+      let pillBusy = false;
+
+      async function swapPill(buildHtml) {
+        if (pillBusy) return;
+        pillBusy = true;
+        try {
+          if (reduceMotion() || !pillEl.animate) {
+            pillEl.innerHTML = buildHtml();
+            return;
+          }
+          const startW = pillBox.offsetWidth;
+          // 1) old content slides up & fades out
+          await withTimeout(
+            pillEl.animate(
+              [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-12px)" }],
+              { duration: 240, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }
+            ),
+            400
+          );
+          // 2) swap content while invisible, measure the new width
+          pillEl.innerHTML = buildHtml();
+          pillBox.style.width = "auto";
+          const endW = pillBox.offsetWidth;
+          // 3) morph the pill width smoothly + new content fades up from below
+          pillBox.style.width = startW + "px";
+          void pillBox.offsetWidth;
+          pillBox.style.width = endW + "px";
+          pillEl.getAnimations().forEach((an) => an.cancel());
+          const inAnim = pillEl.animate(
+            [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { duration: 600, easing: EASE_OUT, fill: "both", delay: 60 }
+          );
+          await withTimeout(inAnim, 900);
+          pillBox.style.width = "";
+        } finally {
+          pillBusy = false;
+        }
+      }
+      function showPhase(phase) {
+        clearInterval(pillState.clockTimer);
+        swapPill(phase === "greeting" ? greetingHtml : infoHtml).then(() => {
+          if (phase === "info") pillState.clockTimer = setInterval(updatePillClock, 250);
+        });
+        setTimeout(() => showPhase(phase === "greeting" ? "info" : "greeting"), PILL_PHASE_MS);
+      }
+      function initInfoPill() {
+        if (!pillEl) return;
+        pillEl.innerHTML = greetingHtml();
+        if (!reduceMotion() && pillEl.animate) {
+          pillEl.animate(
+            [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { duration: 600, easing: EASE_OUT, fill: "both", delay: 200 }
+          );
+        }
+      }
+      function startInfoCycle() {
+        if (pillState.started || !pillEl) return;
+        pillState.started = true;
+        refreshWeather();
+        setInterval(refreshWeather, 15 * 60 * 1000);
+        setTimeout(() => showPhase("info"), PILL_PHASE_MS);
+      }
+
+      async function fetchJson(url, ms = 6000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const r = await fetch(url, { signal: ctrl.signal });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return await r.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      async function getCoords() {
+        // Approximate location from IP first (no permission popup), browser geolocation as fallback
+        for (const url of ["https://ipapi.co/json/", "https://ipwho.is/"]) {
+          try {
+            const j = await fetchJson(url);
+            if (typeof j.latitude === "number" && typeof j.longitude === "number") return { lat: j.latitude, lon: j.longitude };
+          } catch (_) {}
+        }
+        return new Promise((resolve) => {
+          if (!navigator.geolocation) return resolve(null);
+          navigator.geolocation.getCurrentPosition(
+            (p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude }),
+            () => resolve(null),
+            { timeout: 6000, maximumAge: 1800000 }
+          );
+        });
+      }
+      async function refreshWeather() {
+        try {
+          const c = JSON.parse(store.get(WEATHER_KEY) || "null");
+          if (c && Date.now() - c.t < 15 * 60 * 1000) { pillState.weather = c.v; return; }
+        } catch (_) {}
+        try {
+          const pos = await getCoords();
+          if (!pos) return;
+          const j = await fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m&timezone=auto`);
+          pillState.weather = { temp: Math.round(j.current.temperature_2m) };
+          store.set(WEATHER_KEY, JSON.stringify({ t: Date.now(), v: pillState.weather }));
+        } catch (_) {}
+      }
+
+      /* Lock page scroll while any modal is open (keeps layout from shifting) */
+      function initScrollLock() {
+        const root = document.documentElement;
+        const backdrops = Array.from(document.querySelectorAll(".modal-backdrop"));
+        const sync = () => {
+          const anyOpen = backdrops.some((m) => m.classList.contains("open"));
+          if (anyOpen === root.classList.contains("modal-open")) return;
+          if (anyOpen) {
+            const sbw = window.innerWidth - root.clientWidth;
+            root.style.paddingRight = sbw > 0 ? sbw + "px" : "";
+            root.classList.add("modal-open");
+          } else {
+            root.classList.remove("modal-open");
+            root.style.paddingRight = "";
+          }
+        };
+        const mo = new MutationObserver(sync);
+        backdrops.forEach((m) => mo.observe(m, { attributes: true, attributeFilter: ["class"] }));
+        sync();
+      }
+
+      // Boot sequence
+      window.addEventListener("DOMContentLoaded", () => {
+        const t0 = performance.now();
+        const hideLoader = () => {
+          document.documentElement.classList.remove("is-loading");
+          startInfoCycle();
+          if (!els.loadingScreen) return;
+          els.loadingScreen.classList.add("fade-out");
+          setTimeout(() => { els.loadingScreen.style.display = "none"; }, 480);
+        };
+        try {
+          applySettings();
+          renderToolsList();
+          initInfoPill();
+          bindEvents();
+          initScrollLock();
+          const initialLangId = resolveInitialRoute();
+          if (initialLangId) openEditor(initialLangId, false);
+        } catch (err) {
+          console.error("LEADER TOOLS boot error:", err);
+        }
+        // Hide once fonts/icons are ready (max 1.8s), but show the loader for at least 0.9s
+        const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1800))]).then(() => {
+          setTimeout(hideLoader, Math.max(0, 900 - (performance.now() - t0)));
+        });
+        // Absolute safety net: the loader can never stay forever
+        setTimeout(hideLoader, 4000);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -103,7 +103,7 @@ No build tools are required.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR-USERNAME/leader-tools.git
+git clone https://github.com/Leader-Ofc-Dev/leader-tools.git
 
 # 2. Open the project folder
 cd leader-tools
@@ -128,7 +128,7 @@ Then visit `http://localhost:5500`.
 1. Make sure the main file is named **`index.html`**.
 2. Go to **Settings → Pages** in your repository.
 3. Under **Source**, choose the `main` branch and the `/ (root)` folder.
-4. Save. Your site will be live at `https://YOUR-USERNAME.github.io/leader-tools/`.
+4. Save. Your site will be live at `https://Leader-Ofc-Dev.github.io/leader-tools/`.
 
 ---
 
@@ -152,9 +152,9 @@ leader-tools/
 
 | What | Where |
 |---|---|
-| Name shown after the greeting | `USER_NAME` constant in the script |
+| Name shown after the greeting | `Leader-Ofc-Dev` constant in the script |
 | Greeting / live-info switch interval | `PILL_PHASE_MS` (default `8000` ms) |
-| Developer GitHub link | `GITHUB_PROFILE_URL` constant in the script |
+| Developer GitHub link | `https://github.com/Leader-Ofc-Dev/` constant in the script |
 | Language list, descriptions and tool files | `LANGUAGES` array in the script |
 
 ---
